@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
+import { createClient } from "@supabase/supabase-js";
+
+const SUPABASE_URL  = import.meta.env.VITE_SUPABASE_URL  ?? "";
+const SUPABASE_ANON = import.meta.env.VITE_SUPABASE_ANON_KEY ?? "";
+const supabase = (SUPABASE_URL && SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL")
+  ? createClient(SUPABASE_URL, SUPABASE_ANON)
+  : null;
 
 export default function Navbar() {
   const [active, setActive]       = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen]   = useState(false);
-  
+  const [isAuthed, setIsAuthed]   = useState(false);
+
   // ─── UNIVERSAL LANGUAGE LOGIC (LocalStorage) ───
   const [isAmharic, setIsAmharic] = useState(() => {
     return localStorage.getItem("hyssop_lang") === "am";
@@ -14,6 +22,18 @@ export default function Navbar() {
 
   const navigate  = useNavigate();
   const location  = useLocation();
+
+  // Track auth state for Academy link
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setIsAuthed(!!session?.user);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAuthed(!!session?.user);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   // ─── TRANSLATION DICTIONARY ───
   const labels = {
@@ -24,6 +44,7 @@ export default function Navbar() {
       shop: "Shop",
       faq: "FAQs",
       contact: "Contact Us",
+      academy: "Academy",
       shopBtn: "Shop Now",
       navigate: "Navigate",
       langToggle: "አማ"
@@ -35,6 +56,7 @@ export default function Navbar() {
       shop: "ኸርቦቻችን",
       faq: "ለጥያቄዎ መልስ",
       contact: "እኛን ያገኙ",
+      academy: "አካዳሚ",
       shopBtn: "አሁኑኑ ይግዙ",
       navigate: "ይምረጡ",
       langToggle: "En"
@@ -107,6 +129,11 @@ export default function Navbar() {
 
   const handleNav = (target: string, isPage: boolean) => {
     setMenuOpen(false);
+    if (target === "academy") {
+      navigate(isAuthed ? "/academy" : "/login");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     if (isPage) {
       navigate(`/${target === "home" ? "" : target}`);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -126,6 +153,7 @@ export default function Navbar() {
     { name: t.shop,     id: "shop",     type: "page"   },
     { name: t.faq,      id: "faq",      type: "scroll" },
     { name: t.contact,  id: "contact",  type: "page"   },
+    { name: t.academy,  id: "academy",  type: "page"   },
   ];
 
   return (
@@ -152,15 +180,21 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-8 lg:gap-10">
             {navItems.map(item => {
               const isActive = active === item.id;
+              const isAcademy = item.id === "academy";
               return (
                 <button key={item.id}
                   onClick={() => handleNav(item.id, item.type === "page")}
                   className={`relative uppercase tracking-[0.2em] font-black transition-all duration-300 cursor-pointer
-                    ${isActive ? "text-green-400" : "text-[#f5f0eb] hover:text-white"}
+                    ${isAcademy
+                      ? "text-amber-400 hover:text-amber-300"
+                      : isActive ? "text-green-400" : "text-[#f5f0eb] hover:text-white"}
                     ${isAmharic ? "text-[14px]" : "text-[11px]"}`}
                 >
                   {item.name}
-                  {isActive && (
+                  {isAcademy && (
+                    <span className="absolute -top-2 -right-3 text-[8px] bg-amber-400 text-[#0b1f1a] font-black px-1 rounded-full leading-tight">✦</span>
+                  )}
+                  {isActive && !isAcademy && (
                     <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-green-400 rounded-full shadow-[0_0_10px_#4ade80]" />
                   )}
                 </button>
@@ -253,6 +287,7 @@ export default function Navbar() {
         <nav className="flex-1 px-7 py-6 flex flex-col gap-2 overflow-y-auto">
           {navItems.map((item, i) => {
             const isActive = active === item.id;
+            const isAcademy = item.id === "academy";
             return (
               <button
                 key={item.id}
@@ -262,18 +297,23 @@ export default function Navbar() {
                   transitionDelay: menuOpen ? `${i * 40}ms` : "0ms",
                   opacity:    menuOpen ? 1 : 0,
                   transform:  menuOpen ? "translateX(0)" : "translateX(20px)",
-                  background: isActive ? "rgba(52,211,153,0.08)" : "transparent",
+                  background: isActive ? "rgba(52,211,153,0.08)" : isAcademy ? "rgba(251,191,36,0.06)" : "transparent",
                 }}
               >
                 <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-0.5 rounded-full transition-all duration-300
-                    ${isActive ? "h-6 bg-green-400 shadow-[0_0_8px_#4ade80]" : "h-0 bg-transparent"}`}
+                    ${isActive ? "h-6 bg-green-400 shadow-[0_0_8px_#4ade80]" : isAcademy ? "h-6 bg-amber-400" : "h-0 bg-transparent"}`}
                 />
                 <span className={`font-serif tracking-wide transition-colors duration-300
-                  ${isActive ? "text-white" : "text-white/40"}
+                  ${isActive ? "text-white" : isAcademy ? "text-amber-400" : "text-white/40"}
                   ${isAmharic ? "text-[24px]" : "text-xl"}`}>
                   {item.name}
                 </span>
-                {isActive && (
+                {isAcademy && (
+                  <span className="ml-auto text-[9px] bg-amber-400/20 text-amber-400 font-black px-2 py-0.5 rounded-full tracking-widest uppercase">
+                    ✦ New
+                  </span>
+                )}
+                {isActive && !isAcademy && (
                   <span className="ml-auto text-green-400/60 text-xs">→</span>
                 )}
               </button>
