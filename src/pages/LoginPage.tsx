@@ -45,7 +45,7 @@ export default function LoginPage() {
           .select("has_academy_access")
           .eq("id", session.user.id)
           .single();
-        navigate(data?.has_academy_access ? "/academy" : "/", { replace: true });
+        navigate(data?.has_academy_access ? "/academy-dashboard" : "/", { replace: true });
       } else {
         if (!cancelled) setCheckingSession(false);
       }
@@ -124,7 +124,7 @@ export default function LoginPage() {
             .select("has_academy_access")
             .eq("id", data.user.id)
             .single();
-          navigate(profile?.has_academy_access ? "/academy" : "/login?no_access=1", { replace: true });
+          navigate(profile?.has_academy_access ? "/academy-dashboard" : "/login?no_access=1", { replace: true });
         }
       }
     } catch (err) {

@@ -130,7 +130,7 @@ export default function Navbar() {
   const handleNav = (target: string, isPage: boolean) => {
     setMenuOpen(false);
     if (target === "academy") {
-      navigate(isAuthed ? "/academy" : "/login");
+      navigate("/academy");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }

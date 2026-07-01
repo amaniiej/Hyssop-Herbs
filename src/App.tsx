@@ -6,6 +6,7 @@ import ContactPage from "./pages/ContactPage";
 import AdminPage from "./pages/AdminPage";
 import ConsultationConfirmed from "./pages/ConsultationConfirmed";
 import LoginPage from "./pages/LoginPage";
+import AcademyLandingPage from "./pages/AcademyLandingPage";
 import CourseDashboard from "./pages/CourseDashboard";
 
 export default function App() {
@@ -19,7 +20,8 @@ export default function App() {
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/consultation-confirmed" element={<ConsultationConfirmed />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/academy" element={<CourseDashboard />} />
+        <Route path="/academy" element={<AcademyLandingPage />} />
+        <Route path="/academy-dashboard" element={<CourseDashboard />} />
       </Routes>
     </>
   );
