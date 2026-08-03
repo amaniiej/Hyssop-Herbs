@@ -329,7 +329,7 @@ export default function Shop() {
       if (cartSource === "cart") setCart([]);
 
       // 3. Auto-open WhatsApp Web/App pre-filled with the order details
-      const whatsappText = `🌿 *HYSSOP HERBS - NEW ORDER* 🌿\n----------------------------------------\n*Order ID:* HY-${orderId}\n*Customer:* ${name}\n*Email:* ${email}\n*Phone:* ${phone}\n*Location:* ${city}, ${country}\n\n*Items Ordered:*\n${orderItems}\n\n*Total Amount:* ${totalAmount}\n*Notes:* ${form.notes || "None"}\n----------------------------------------\nPlease reply to confirm payment and shipping details. Thank you!`;
+      const whatsappText = `🌿 *HYSSOP HERBS - NEW ORDER* 🌿\n----------------------------------------\n*Order ID:* HY-${orderId}\n*Customer:* ${name}\n*Email:* ${email}\n*Phone:* ${phone}\n*Location:* ${city}, ${country}\n\n*Items Ordered:*\n${orderItems}\n\n*Total Amount:* ${totalAmount}\n*Notes:* ${form.notes || "None"}\n----------------------------------------\nPlease reply to confirm my order. Thank you!`;
       
       const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(whatsappText)}`;
       window.open(whatsappUrl, "_blank");
@@ -422,7 +422,7 @@ export default function Shop() {
               <input className={inputClass} placeholder="Country *" value={form.country}
                 onChange={e => setForm(f => ({ ...f, country: e.target.value }))} />
             </div>
-            <input className={inputClass} placeholder="City *" value={form.city}
+            <input className={inputClass} placeholder="Location *" value={form.city}
               onChange={e => setForm(f => ({ ...f, city: e.target.value }))} />
             <textarea
               className={`${inputClass} resize-none`} rows={2}
