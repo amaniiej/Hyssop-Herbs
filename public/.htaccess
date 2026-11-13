@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────
+# Force HTTPS
+# ─────────────────────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ─────────────────────────────────────────────────────────
+# React SPA — redirect all non-file/non-directory requests
+# to index.html so React Router handles the routing
+# ─────────────────────────────────────────────────────────
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
