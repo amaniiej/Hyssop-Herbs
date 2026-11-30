@@ -1,9 +1,8 @@
 export default function Quote() {
   return (
-    <section id="quote" className="relative pt-32 pb-10 px-0 overflow-hidden bg-[#f5f0eb]">
+    <section id="quote" className="relative pt-32 pb-10 px-0 overflow-hidden bg-[#EEE4D0]">
       <style>
         {`
-          @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
           .curly-font { font-family: 'Dancing Script', cursive; }
           @keyframes drift {
             0% { transform: translate(0, 0) rotate(0deg); }

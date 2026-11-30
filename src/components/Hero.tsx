@@ -1,132 +1,80 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function Hero() {
-  const [offset, setOffset] = useState(0);
   const navigate = useNavigate();
 
-  // ─── PARALLAX EFFECT ───
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setOffset(window.scrollY);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // ─── STRIPE REDIRECT LOGIC (GOES TO STRIPE FIRST) ───
   const handleBookCall = () => {
     window.location.href = "https://book.stripe.com/test_28E5kw2mIgaafi51Vr8Zq00";
   };
 
   return (
-    <>
-      <section
-        id="home"
-        className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#0b1f1a]"
-      >
-        {/* ─── NEW: FADE TO WHITE TRANSITION ─── */}
-        <div 
-            className="absolute bottom-0 left-0 right-0 h-48 bg-linear-to-t from-white via-white/20 to-transparent z-[
-            5] pointer-events-none" 
+    <section
+      id="home"
+      className="relative w-full min-h-screen overflow-hidden bg-[#0b1f1a]"
+    >
+      {/* ── BACKGROUND IMAGE — 60% zoom, woman centered ── */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/hero-img.webp"
+          alt=""
+          className="w-full h-full object-cover"
+          style={{
+            objectPosition: "center center",
+            transform: "scale(0.976)",
+            transformOrigin: "center center",
+            filter: "blur(2px)",
+          }}
         />
 
-        {/* Background Decorative Glows */}
-        <div className="absolute w-150 h-150 bg-green-500/10 blur-[130px] rounded-full -top-48 -left-24" />
-        <div className="absolute w-100 h-100 bg-green-900/20 blur-[100px] rounded-full bottom-0 right-0" />
+        {/* Left edge blends into green */}
+        <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#0b1f1a] to-transparent" />
 
-        <div className="container mx-auto px-6 md:px-12 z-10">
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            
-            {/* LEFT SIDE: Content */}
-            <div className="flex-1 text-center md:text-left">
-              <p className="text-green-400 text-sm tracking-[0.55em] uppercase mb-4 font-semibold">
-                ልዩ የእፅዋት መፍትሄዎች
-              </p>
-              
-              <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 font-serif text-white">
-                Hyssop Herbs <br />
-                <span className="text-green-500">& Wellness</span>
-              </h1>
+        {/* Right edge blends into green */}
+        <div className="absolute inset-y-0 right-0 w-2/5 bg-gradient-to-l from-[#0b1f1a] to-transparent" />
 
-              <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-lg italic">
-                "ፈውስ ከተፈጥሮ ይጀምራል።" የሰውነትዎን ተፈጥሯዊ ሚዛን ለመመለስ በጥንቃቄ የተዘጋጁትን በእጅ የተሰሩ ኦርጋኒክ መድኃኒቶቻችንን ያግኙ።
-              </p>
+        {/* Top edge */}
+        <div className="absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-[#0b1f1a] to-transparent" />
 
-              <div className="flex flex-col sm:flex-row gap-6 justify-center md:justify-start items-center">
-                
-                {/* SHOP NOW */}
-                <div onClick={() => navigate('/shop')} className="relative group cursor-pointer">
-                  <button className="relative px-12 py-5 bg-transparent border-none text-white font-bold text-sm uppercase tracking-widest cursor-pointer z-10 transition-transform active:scale-95">
-                    Shop Now
-                    <div className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-green-500/20 shadow-[inset_0_0_12px_rgba(74,222,128,0.4)] transition-all duration-300 group-hover:bg-green-500/40 group-hover:shadow-[0_0_20px_rgba(34,197,94,0.3)]" />
-                    <div className="absolute inset-0 -z-10 rounded-full p-px" 
-                      style={{
-                        background: 'linear-gradient(180deg, rgba(134,239,172,0.4) 0%, rgba(134,239,172,0) 100%)',
-                        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                        WebkitMaskComposite: 'xor'
-                      }} 
-                    />
-                  </button>
-                </div>
+        {/* Bottom edge into next section */}
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#0b1f1a] to-transparent" />
 
-                {/* BOOK CALL (NOW DIRECTS TO STRIPE IMMEDIATELY) */}
-                <div onClick={handleBookCall} className="relative group cursor-pointer">
-                  <button className="relative px-12 py-5 bg-transparent border-none text-white font-bold text-sm uppercase tracking-widest cursor-pointer z-10 transition-transform active:scale-95">
-                    Book A Call
-                    <div className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-amber-500/10 shadow-[inset_0_0_12px_rgba(251,191,36,0.3)] transition-all duration-300 group-hover:bg-amber-500/30 group-hover:shadow-[0_0_20px_rgba(251,191,36,0.2)]" />
-                    <div className="absolute inset-0 -z-10 rounded-full p-px" 
-                      style={{
-                        background: 'linear-gradient(180deg, rgba(251,191,36,0.4) 0%, rgba(251,191,36,0) 100%)',
-                        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                        WebkitMaskComposite: 'xor'
-                      }} 
-                    />
-                  </button>
-                </div>
+        {/* Dark veil for text readability */}
+        <div className="absolute inset-0 bg-[#0b1f1a]/35" />
+      </div>
 
-              </div>
+      {/* ── CONTENT — bottom-left anchored ── */}
+      <div className="relative z-10 flex flex-col justify-end min-h-screen pb-20 px-8 md:px-16 max-w-[1400px] mx-auto">
+        <div className="max-w-xl">
 
-              <div className="mt-12 flex flex-wrap gap-10 justify-center md:justify-start opacity-70">
-                {["100% Organic", "Fast Shipping", "Delivered with Care"].map((text, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <span className="text-green-1000">✔</span>
-                    <span className="text-xs uppercase font-bold tracking-widest text-green-1000">{text}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] text-white mb-5">
+            <span className="text-[#C6FF1A]">"ፈውስ ከተፈጥሮ</span><br />
+            <span className="text-[#C6FF1A]">ይጀምራል"</span>
+          </h1>
 
-            {/* RIGHT SIDE: Image */}
-            <div className="flex-1 relative">
-              <div 
-                className="relative z-10 w-full max-w-lg mx-auto scale-90"
-                style={{ transform: `translateY(${offset * -0.05}px)` }}
-              >
-                <img
-                  src="/images/hero-img.jpeg" 
-                  alt="Hyssop Herbs"
-                  className="rounded-2xl shadow-2xl border border-white/5 object-cover w-full h-125"
-                />
-                
-                <div className="absolute -bottom-6 -left-6 bg-[#0f3d2e]/90 backdrop-blur-md p-4 rounded-xl border border-green-500/20 shadow-xl hidden md:block text-left">
-                  <p className="text-green-400 font-bold text-sm">Customer Choice</p>
-                  <p className="text-white text-xs">Pure Hyssop Extract</p>
-                </div>
-              </div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-green-500/5 rounded-full" />
-            </div>
+          <p className="text-white/65 text-base md:text-lg leading-relaxed mb-8 max-w-md">
+            የሰውነትዎን ተፈጥሯዊ ሚዛን ለመመለስ በጥንቃቄ የተዘጋጁትን
+            በእጅ የተሰሩ ኦርጋኒክ መድኃኒቶቻችንን ያግኙ።
+          </p>
 
+          <div className="flex flex-wrap gap-4 items-center">
+            <button
+              onClick={() => navigate('/shop')}
+              className="flex items-center gap-2 px-7 py-3.5 bg-[#C6FF1A] text-[#0b1f1a] font-bold text-sm rounded-full cursor-pointer transition-all duration-300 hover:bg-[#d4ff4d] active:scale-95 shadow-[0_0_25px_rgba(198,255,26,0.35)]"
+            >
+              Shop Now
+              <span className="text-[#0b1f1a]/60">→</span>
+            </button>
+
+            <button
+              onClick={handleBookCall}
+              className="flex items-center gap-2 px-7 py-3.5 bg-transparent text-white font-bold text-sm rounded-full cursor-pointer border border-white/25 transition-all duration-300 hover:border-[#C6FF1A]/50 hover:text-[#C6FF1A] active:scale-95"
+            >
+              Book A Call
+            </button>
           </div>
+
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

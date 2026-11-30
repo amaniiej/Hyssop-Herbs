@@ -67,7 +67,7 @@ export default function Process() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative py-24 bg-[#f5f0eb] overflow-hidden"
+      className="relative py-24 bg-[#EEE4D0] overflow-hidden"
     >
       {/* ── 15 ALIGNED LOGO WATERMARKS (-15 DEGREE SLANT) ── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-[0.25]">
@@ -163,7 +163,7 @@ export default function Process() {
         <div className="mt-32 relative max-w-4x mx-auto">
           <div className="relative rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
             <img
-              src="/images/flower-bgd.jpeg"
+              src="/images/flower-bgd.webp"
               className="absolute inset-0 w-full h-full object-cover opacity-30"
               alt=""
             />

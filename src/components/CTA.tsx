@@ -28,7 +28,7 @@ export default function CTA() {
       <div className="absolute inset-0 z-0">
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30 brightness-[0.4] grayscale-20"
-          style={{ backgroundImage: "url('/images/hero-img.jpeg')" }}
+          style={{ backgroundImage: "url('/images/hero-img.webp')" }}
         />
         {/* Subtle Vignette to blend edges */}
         <div className="absolute inset-0 bg-linear-to-b from-[#0b1f1a] via-transparent to-[#0b1f1a]" />
@@ -127,8 +127,7 @@ export default function CTA() {
 
       </div>
 
-      {/* Background grain texture */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-30" style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/carbon-fibre.png')` }}></div>
+      {/* Background grain removed — was external fetch at 3% opacity */}
 
       <style>{`
         @keyframes shimmer {

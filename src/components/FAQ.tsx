@@ -7,7 +7,7 @@ export default function FAQ() {
   const faqs = [
     {
       q: "Where do the herbs originate?",
-      a: "Our herbs are ethically wild-harvested at peak lunar potency. We source directly from the highlands of Ethiopia and organic estates in the Americas, ensuring every leaf carries its original healing vibration."
+      a: "Our herbs are ethically wild-harvested at peak lunar potency. We source directly from Ethiopia roots and global herbal wisdom, ensuring every leaf carries its original healing vibration."
     },
     {
       q: "How do I prepare the traditional infusions?",
@@ -46,7 +46,7 @@ export default function FAQ() {
   const isAnyOpen = openIndex !== null;
 
   return (
-    <section id="faq" className="relative py-24 px-6 bg-[#f5f0eb] overflow-hidden">
+    <section id="faq" className="relative py-24 px-6 bg-[#EEE4D0] overflow-hidden">
       
       {/* ── GREEN-YELLOWY BACKDROP WITH 30% RICHER SOFT SHADES (15% gap top/bottom) ── */}
       <div 
@@ -56,8 +56,8 @@ export default function FAQ() {
         }}
       >
         {/* Soft edge fade overlays to prevent sharp transitions */}
-        <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#f5f0eb] to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#f5f0eb] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#EEE4D0] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#EEE4D0] to-transparent" />
         
         {/* Layered smooth glowing "shades" - Increased opacity by 30% for a stronger color wash */}
         <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full mix-blend-multiply animate-pulse-slow" />
@@ -96,9 +96,7 @@ export default function FAQ() {
           <path d="M1100,800 C850,600 650,1000 500,800 C350,600 150,1000 -100,800" stroke="rgba(245,158,11,0.18)" strokeWidth="1.5" fill="none" className="animate-draw-path-reverse" />
         </svg>
 
-        {/* Grainy Finish */}
-        <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay" 
-             style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/asfalt-light.png')` }} />
+        {/* Grainy finish — removed external texture fetch for performance */}
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">

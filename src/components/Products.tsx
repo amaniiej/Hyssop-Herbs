@@ -61,7 +61,7 @@ export default function Products() {
       title: "Soursop Leaves",
       category: "Medicinal Herbs",
       price: "$12.00",
-      image: "/images/herb-face-mask.jpg",
+      image: "/images/herb-face-mask.webp",
       description: "Soursop leaves are traditionally used in herbal medicine for their potential health benefits, including promoting relaxation, supporting the immune system, and aiding digestion. They contain various compounds, including antioxidants studied for their anti-inflammatory properties.",
     },
     {
@@ -69,7 +69,7 @@ export default function Products() {
       title: "Passion Flower",
       category: "Medicinal Herbs",
       price: "$12.00",
-      image: "/images/passion-flower.jpg",
+      image: "/images/passion-flower.webp",
       description: "A typically fast-growing vine known for showy, intricate flowers. Passiflora produces exotic blooms used historically for relaxation and sleep support, attracting pollinators with its distinctive corona of filaments.",
     },
     {
@@ -77,7 +77,7 @@ export default function Products() {
       title: "Calendula Flower",
       category: "Medicinal Herbs",
       price: "$12.00",
-      image: "/images/Calendula-flower.jpg",
+      image: "/images/Calendula-flower.webp",
       description: "Organic yellow to bright orange blooms valued for skin-soothing, anti-inflammatory properties. Typically infused into oils for balms or steeped into tea to support cellular restoration and healing.",
     },
     {
@@ -85,7 +85,7 @@ export default function Products() {
       title: "Women's Cleansing",
       category: "Medicinal Herbs",
       price: "$11.00",
-      image: "/images/WOMENs CLEANSING.jpg",
+      image: "/images/WOMENs CLEANSING.webp",
       description: "A deeply restorative and gentle blend crafted specifically for women's holistic wellness. Formulated with traditional herbs to support natural cleansing, hormonal balance, and inner vitality.",
     }
   ];
@@ -147,7 +147,7 @@ export default function Products() {
 
   return (
     <>
-      <section ref={sectionRef} id="products" className="relative py-24 px-6 bg-[#f5f0eb] overflow-hidden">
+      <section ref={sectionRef} id="products" className="relative py-24 px-6 bg-[#EEE4D0] overflow-hidden">
         
         {/* Living background */}
         <div

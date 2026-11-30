@@ -157,12 +157,12 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" className="relative overflow-hidden flex flex-col justify-center bg-[#f5f0eb]">
+    <section id="services" className="relative overflow-hidden flex flex-col justify-center bg-[#EEE4D0]">
       {/* Seam Fades */}
       <div className="absolute top-0 left-0 right-0 h-36 pointer-events-none z-20"
-        style={{ background: "linear-gradient(to bottom, #f5f0eb 0%, transparent 100%)" }} />
+        style={{ background: "linear-gradient(to bottom, #EEE4D0 0%, transparent 100%)" }} />
       <div className="absolute bottom-0 left-0 right-0 h-36 pointer-events-none z-20"
-        style={{ background: "linear-gradient(to top, #f5f0eb 0%, transparent 100%)" }} />
+        style={{ background: "linear-gradient(to top, #EEE4D0 0%, transparent 100%)" }} />
 
       {/* ─── HERO IMAGE BLOCK ─── */}
       <div className="relative w-full z-10">
@@ -197,8 +197,8 @@ export default function Services() {
           }}
         >
           {/* Soft edge fade overlays to prevent sharp transitions */}
-          <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#f5f0eb] to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#f5f0eb] to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#EEE4D0] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#EEE4D0] to-transparent" />
           
           {/* Layered smooth glowing "shades" */}
           <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full mix-blend-multiply animate-pulse-slow" />

@@ -106,7 +106,7 @@ export default function AboutPage() {
           <div className="lg:w-1/2 flex justify-center lg:justify-end items-start -mt-8">
             <div className="relative w-full max-w-105">
               <div className="absolute -inset-3 border border-green-500/20 rounded-4xl -z-10 translate-x-3 translate-y-3" />
-              <img src="/images/Addis-herb2.jpg" className="w-full h-auto rounded-4xl shadow-2xl border border-white/10" alt="Remedies" />
+              <img src="/images/Addis-herb2.webp" className="w-full h-auto rounded-4xl shadow-2xl border border-white/10" alt="Remedies" />
             </div>
           </div>
         </section>
@@ -157,7 +157,7 @@ export default function AboutPage() {
                 {/* 1. BACKGROUND IMAGE (Dimmed & Blurred) */}
                 <div 
                   className="absolute inset-0 z-0 bg-cover bg-center opacity-40 brightness-[1] blur-[0.75px] scale-105 transition-transform duration-1000 group-hover:scale-110"
-                  style={{ backgroundImage: "url('/images/hy-bg-about.jpg')" }}
+                  style={{ backgroundImage: "url('/images/hy-bg-about.webp')" }}
                 />
                 
                 {/* 2. GRADIENT SHIELD */}
@@ -203,7 +203,7 @@ export default function AboutPage() {
         <section className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 pt-20 border-t border-white/5">
           <div className="lg:w-2/5 relative">
              <div className="rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl">
-                <img src="/images/Addis-herb.jpg" className="w-full h-full object-cover" alt="Addis" />
+                <img src="/images/Addis-herb.webp" className="w-full h-full object-cover" alt="Addis" />
              </div>
              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-amber-500/20 backdrop-blur-xl rounded-full border border-white/10 flex items-center justify-center text-xl">🌿</div>
           </div>
@@ -242,7 +242,7 @@ export default function AboutPage() {
             <div className="flex animate-marquee-slow whitespace-nowrap gap-6 py-4">
               {scrollVideos.map((vid, idx) => (
                 <div key={idx} onClick={() => setActiveVideo(vid.id)} className="inline-block w-72 cursor-pointer relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 hover:border-green-500/50 transition-all duration-500">
-                  <img src={`https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`} className="w-full aspect-video object-cover opacity-80 hover:opacity-100" alt={vid.title} />
+                  <img src={`https://i.ytimg.com/vi/${vid.id}/hqdefault.webp`} className="w-full aspect-video object-cover opacity-80 hover:opacity-100" alt={vid.title} />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40">
                     <div className="w-12 h-12 rounded-full bg-green-500/80 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-xl"><FaPlay className="text-white text-xs ml-1" /></div>
                   </div>

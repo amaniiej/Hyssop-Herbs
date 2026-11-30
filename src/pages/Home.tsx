@@ -33,7 +33,7 @@ useEffect(() => {
 }, []);
 
   return (
-    <div className="bg-[#f5f0eb] text-[#0b1f1a]">
+    <div className="bg-[#EEE4D0] text-[#0b1f1a]">
       <SEO
         title="Hyssop Herbs & Wellness | Organic Ethiopian Herbal Remedies"
         description="Shop 100% organic Ethiopian herbal remedies for liver health, blood sugar, hormonal balance, fertility, gut health, and more. Trusted by the Ethiopian diaspora in the USA and Canada."
@@ -45,7 +45,7 @@ useEffect(() => {
           "description": "Organic Ethiopian herbal remedies for liver health, blood sugar, hormonal balance, fertility support, gut health, and holistic wellness. Serving the Ethiopian diaspora in the USA and Canada.",
           "url": "https://hyssopherb.com",
           "logo": "https://hyssopherb.com/logo.png",
-          "image": "https://hyssopherb.com/images/hero-img.jpeg",
+          "image": "https://hyssopherb.com/images/hero-img.webp",
           "priceRange": "$",
           "telephone": "+251952161260",
           "address": {

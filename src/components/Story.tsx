@@ -30,7 +30,7 @@ export default function Story() {
         <div className="absolute top-0 right-0 w-full md:w-[55%] h-full overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center opacity-40 brightness-110 saturate-[0.8]"
-            style={{ backgroundImage: "url('/images/journey-to-wellness.jpeg')" }}
+            style={{ backgroundImage: "url('/images/journey-to-wellness.webp')" }}
           />
           {/* Left edge fade - blends the image smoothly into the dark green text area */}
           <div className="absolute inset-0 bg-gradient
@@ -60,7 +60,7 @@ export default function Story() {
           {/* Header & New Context Info */}
           <div className="space-y-4">
             <span className="text-amber-500 text-[10px] tracking-[0.8em] uppercase font-black block drop-shadow-md">The Philosophy</span>
-            <h3 className="text-5xl md:text-7xl font-serif text-[#f5f0eb] leading-tight drop-shadow-lg">
+            <h3 className="text-5xl md:text-7xl font-serif text-[#EEE4D0] leading-tight drop-shadow-lg">
               The Journey to <br />
               <span className="italic text-green-400 font-light">Wellness is:</span>
             </h3>
@@ -83,7 +83,7 @@ export default function Story() {
                   <span className="relative z-10">{item.icon}</span>
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-xl font-serif text-[#f5f0eb] group-hover:text-amber-400 transition-colors drop-shadow-sm">{item.title}</h4>
+                  <h4 className="text-xl font-serif text-[#EEE4D0] group-hover:text-amber-400 transition-colors drop-shadow-sm">{item.title}</h4>
                   <p className="text-gray-400 text-sm font-light italic leading-relaxed">{item.desc}</p>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function Story() {
           <div className="flex flex-row items-center gap-12 border-t border-white/10 pt-10">
             <div className="group relative">
               <div className="flex items-baseline drop-shadow-md">
-                <span className="text-5xl md:text-6xl font-serif text-[#f5f0eb] tracking-tighter">98</span>
+                <span className="text-5xl md:text-6xl font-serif text-[#EEE4D0] tracking-tighter">98</span>
                 <span className="text-lg text-amber-500 ml-0.5">%</span>
               </div>
               <p className="text-[9px] tracking-[0.4em] uppercase text-green-400 font-bold mt-1">Herbal Purity</p>
@@ -102,7 +102,7 @@ export default function Story() {
 
             <div className="group relative">
               <div className="flex items-baseline drop-shadow-md">
-                <span className="text-5xl md:text-6xl font-serif text-[#f5f0eb] tracking-tighter">100</span>
+                <span className="text-5xl md:text-6xl font-serif text-[#EEE4D0] tracking-tighter">100</span>
                 <span className="text-lg text-amber-500 ml-0.5">%</span>
               </div>
               <p className="text-[9px] tracking-[0.4em] uppercase text-green-400 font-bold mt-1">Natural Essence</p>

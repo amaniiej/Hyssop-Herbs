@@ -556,7 +556,7 @@ export default function Shop() {
             <FaShoppingBag className="text-green-400 text-sm" />
             <span className="text-white font-black text-sm uppercase tracking-[0.2em]">Your Cart</span>
             {cartCount > 0 && (
-              <span className="bg-green-500 text-[#0b1f1a] text-[10px] font-black px-2 py-0.5 rounded-full">{cartCount}</span>
+              <span className="bg-[#C6FF1A] text-[#1B4433] text-[10px] font-black px-2 py-0.5 rounded-full">{cartCount}</span>
             )}
           </div>
           <button onClick={() => setCartOpen(false)}
@@ -632,7 +632,7 @@ export default function Shop() {
   // RENDER
   // ─────────────────────────────────────────────────────────
   return (
-    <div className="bg-[#095845] text-white min-h-screen font-sans selection:bg-green-500/30">
+    <div style={{ backgroundColor: "#1B4433" }} className="text-[#EEE4D0] min-h-screen font-sans selection:bg-[#C6FF1A]/30">
       <SEO
         title="Buy Organic Ethiopian Herbs Online | Hyssop Herbs & Wellness"
         description="Shop our full catalog of 100% organic Ethiopian herbal products. Remedies for liver cleansing, blood sugar, fertility, gut health, hormonal balance and more. Shipped to USA and Canada."
@@ -640,10 +640,10 @@ export default function Shop() {
       />
       <Navbar />
 
-      {/* Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] right-[-10%] w-200 h-200 bg-emerald-600/10 blur-[150px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-150 h-150 bg-amber-500/5 blur-[130px] rounded-full" />
+      {/* Background — fixed, covers full viewport with solid base color */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" style={{ backgroundColor: "#1B4433" }}>
+        <div className="absolute top-[-10%] right-[-10%] w-200 h-200 bg-[#EEE4D0]/5 blur-[150px] rounded-full" />
+        <div className="absolute bottom-[-10%] left-[-10%] w-150 h-150 bg-[#C6FF1A]/3 blur-[130px] rounded-full" />
         <div className="absolute inset-0 opacity-[0.05]">
           {[5, 25, 45, 65, 85].map(t => [10, 50, 90].map(l => (
             <img key={`${t}-${l}`} src="/images/hysspo-bg-preview.png" className="absolute w-48" aria-hidden="true"
@@ -659,9 +659,9 @@ export default function Shop() {
 
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="text-[10px] tracking-[0.6em] uppercase text-amber-500 font-black block mb-4">The Complete Collection</span>
-          <h1 className="text-5xl md:text-7xl font-serif leading-tight mb-10">
-            Sacred <span className="italic text-green-400">Catalog</span>
+          <span className="text-[10px] tracking-[0.6em] uppercase text-[#EEE4D0]/40 font-black block mb-4">The Complete Collection</span>
+          <h1 className="text-5xl md:text-7xl font-serif leading-tight mb-10 text-[#EEE4D0]">
+            Sacred <span className="italic text-[#C6FF1A]">Catalog</span>
           </h1>
 
           {/* ── Search bar ── */}
@@ -670,8 +670,8 @@ export default function Shop() {
               className="flex items-center gap-3 rounded-full px-5 py-3.5 transition-all duration-300"
               style={{
                 background: "rgba(255,255,255,0.04)",
-                border: `1px solid ${query ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.10)"}`,
-                boxShadow: query ? "0 0 20px rgba(52,211,153,0.08)" : "none",
+                border: `1px solid ${query ? "rgba(198,255,26,0.4)" : "rgba(238,228,208,0.12)"}`,
+                boxShadow: query ? "0 0 20px rgba(198,255,26,0.08)" : "none",
               }}
             >
               <FaSearch className="text-white/25 text-sm shrink-0" />
@@ -719,6 +719,7 @@ export default function Shop() {
                         src={product.image}
                         className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110 grayscale-20 group-hover:grayscale-0"
                         alt={product.title}
+                        loading="lazy"
                         onError={e => { (e.currentTarget as HTMLImageElement).src = "/images/hysspo-bg-preview.png"; }}
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-[#0b1f1a] to-transparent opacity-40" />
@@ -729,7 +730,7 @@ export default function Shop() {
                         {product.category ?? "Medicinal Herbs"}
                       </p>
                       <div className="flex items-center justify-between">
-                        <p className="text-base font-bold text-green-400">{product.price}</p>
+                        <p className="text-base font-bold text-[#C6FF1A]">{product.price}</p>
                         <button
                           onClick={e => { e.stopPropagation(); addToCart(product); setCartOpen(true); }}
                           className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-[10px] text-white/40 hover:text-green-400 hover:border-green-400/50 transition-all cursor-pointer"
@@ -761,19 +762,19 @@ export default function Shop() {
         {totalPages > 1 && (
           <div className="mt-24 flex justify-center items-center gap-4">
             <button disabled={currentPage === 1} onClick={() => paginate(currentPage - 1)}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-green-500 hover:text-[#0b1f1a] transition-all disabled:opacity-20 cursor-pointer">
+              className="w-12 h-12 rounded-full border border-[#EEE4D0]/10 flex items-center justify-center hover:bg-[#C6FF1A] hover:text-[#1B4433] hover:border-[#C6FF1A] transition-all disabled:opacity-20 cursor-pointer">
               <FaChevronLeft className="text-xs" />
             </button>
             <div className="flex gap-2 flex-wrap justify-center">
               {Array.from({ length: totalPages }).map((_, i) => (
                 <button key={i} onClick={() => paginate(i + 1)}
-                  className={`w-12 h-12 rounded-full border transition-all cursor-pointer font-bold text-xs ${currentPage === i + 1 ? "bg-green-500 border-green-500 text-[#0b1f1a] shadow-[0_0_20px_rgba(34,197,94,0.4)]" : "border-white/10 hover:border-white/30 text-white"}`}>
+                  className={`w-12 h-12 rounded-full border transition-all cursor-pointer font-bold text-xs ${currentPage === i + 1 ? "bg-[#C6FF1A] border-[#C6FF1A] text-[#1B4433] shadow-[0_0_20px_rgba(198,255,26,0.4)]" : "border-white/10 hover:border-white/30 text-[#EEE4D0]"}`}>
                   {i + 1}
                 </button>
               ))}
             </div>
             <button disabled={currentPage === totalPages} onClick={() => paginate(currentPage + 1)}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-green-500 hover:text-[#0b1f1a] transition-all disabled:opacity-20 cursor-pointer">
+              className="w-12 h-12 rounded-full border border-[#EEE4D0]/10 flex items-center justify-center hover:bg-[#C6FF1A] hover:text-[#1B4433] hover:border-[#C6FF1A] transition-all disabled:opacity-20 cursor-pointer">
               <FaChevronRight className="text-xs" />
             </button>
           </div>
@@ -784,11 +785,11 @@ export default function Shop() {
       {/* Floating cart button */}
       <button onClick={() => setCartOpen(true)}
         className="fixed bottom-8 right-8 z-9990 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110"
-        style={{ background: "rgba(34,197,94,0.2)", border: "1px solid rgba(52,211,153,0.35)", boxShadow: "0 0 30px rgba(34,197,94,0.2), inset 0 1px 0 rgba(255,255,255,0.1)", backdropFilter: "blur(12px)" }}
+        style={{ background: "rgba(198,255,26,0.15)", border: "1px solid rgba(198,255,26,0.3)", boxShadow: "0 0 30px rgba(198,255,26,0.15), inset 0 1px 0 rgba(255,255,255,0.1)", backdropFilter: "blur(12px)" }}
       >
-        <FaShoppingBag className="text-green-400 text-lg" />
+        <FaShoppingBag className="text-[#C6FF1A] text-lg" />
         {cartCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 text-[#0b1f1a] text-[10px] font-black rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#C6FF1A] text-[#1B4433] text-[10px] font-black rounded-full flex items-center justify-center">
             {cartCount}
           </span>
         )}

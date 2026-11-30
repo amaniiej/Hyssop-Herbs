@@ -9,7 +9,7 @@ interface SEOProps {
   jsonLd?: object;
 }
 
-const DEFAULT_IMAGE = "https://hyssopherb.com/images/hero-img.jpeg";
+const DEFAULT_IMAGE = "https://hyssopherb.com/images/hero-img.webp";
 const SITE_URL = "https://hyssopherb.com";
 
 export default function SEO({

@@ -1,252 +1,252 @@
 [
   {
     "id": 1,
-    "image": "/images/Papaya Leaf.jpg",
+    "image": "/images/Papaya Leaf.webp",
     "title": "Papaya Leaf",
     "description": "[{description}]",
     "price": "$12.00"
   },
   {
     "id": 2,
-    "image": "/images/Mhyrr.jpg",
+    "image": "/images/Mhyrr.webp",
     "title": "Mhyrr",
     "description": "[{description}]",
     "price": "$15.00"
   },
   {
     "id": 3,
-    "image": "/images/Moringa Leaf.jpg",
+    "image": "/images/Moringa Leaf.webp",
     "title": "Moringa Leaf",
     "description": "[{description}]",
     "price": "$14.00"
   },
   {
     "id": 4,
-    "image": "/images/VITALITY HERBAL BLEND.jpg",
+    "image": "/images/VITALITY HERBAL BLEND.webp",
     "title": "Vitality Herbal Blend",
     "description": "[{description}]",
     "price": "$16.00"
   },
   {
     "id": 5,
-    "image": "/images/LIVER CLEANSER HERBAL BLEND.jpg",
+    "image": "/images/LIVER CLEANSER HERBAL BLEND.webp",
     "title": "Liver Cleanser Herbal Blend",
     "description": "[{description}]",
     "price": "$13.00"
   },
   {
     "id": 6,
-    "image": "/images/COLON CLEANSER.jpg",
+    "image": "/images/COLON CLEANSER.webp",
     "title": "Colon Cleanser",
     "description": "[{description}]",
     "price": "$10.00"
   },
   {
     "id": 7,
-    "image": "/images/WOMENs CLEANSING.jpg",
+    "image": "/images/WOMENs CLEANSING.webp",
     "title": "Women's Cleansing",
     "description": "[{description}]",
     "price": "$11.00"
   },
   {
     "id": 8,
-    "image": "/images/Turmeric.jpg",
+    "image": "/images/Turmeric.webp",
     "title": "Turmeric",
     "description": "[{description}]",
     "price": "$9.00"
   },
   {
     "id": 9,
-    "image": "/images/Castor oil Cold pressed.jpg",
+    "image": "/images/Castor oil Cold pressed.webp",
     "title": "Castor Oil Cold Pressed",
     "description": "[{description}]",
     "price": "$12.00"
   },
   {
     "id": 10,
-    "image": "/images/Avocado Leaf.jpg",
+    "image": "/images/Avocado Leaf.webp",
     "title": "Avocado Leaf",
     "description": "[{description}]",
     "price": "$10.00"
   },
   {
     "id": 11,
-    "image": "/images/Shebe.jpg",
+    "image": "/images/Shebe.webp",
     "title": "Shebe",
     "description": "[{description}]",
     "price": "$13.00"
   },
   {
     "id": 12,
-    "image": "/images/Ashwagandha.jpg",
+    "image": "/images/Ashwagandha.webp",
     "title": "Ashwagandha",
     "description": "[{description}]",
     "price": "$11.00"
   },
   {
     "id": 13,
-    "image": "/images/Lemon Leaf.jpg",
+    "image": "/images/Lemon Leaf.webp",
     "title": "Lemon Leaf",
     "description": "[{description}]",
     "price": "$18.00"
   },
   {
     "id": 14,
-    "image": "/images/BLOOD PURIFIER HERBAL BLEND.jpg",
+    "image": "/images/BLOOD PURIFIER HERBAL BLEND.webp",
     "title": "Blood Purifier Herbal Blend",
     "description": "[{description}]",
     "price": "$14.00"
   },
   {
     "id": 15,
-    "image": "/images/Guava  Leaf.jpg",
+    "image": "/images/Guava  Leaf.webp",
     "title": "Guava  Leaf",
     "description": "[{description}]",
     "price": "$17.00"
   },
   {
     "id": 16,
-    "image": "/images/Stone Breaker (Chanka Piedra).jpeg",
+    "image": "/images/Stone Breaker (Chanka Piedra).webp",
     "title": "Stone Breaker (Chanka Piedra)",
     "description": "[{description}]",
     "price": "$20.00"
   },
   {
     "id": 17,
-    "image": "/images/Cayenne Papper.jpeg",
+    "image": "/images/Cayenne Papper.webp",
     "title": "Cayenne Papper",
     "description": "[{description}]",
     "price": "$12.00"
   },
   {
     "id": 18,
-    "image": "/images/Parasite Cleansing.jpeg",
+    "image": "/images/Parasite Cleansing.webp",
     "title": "Parasite Cleansing",
     "description": "[{description}]",
     "price": "$15.00"
   },
   {
     "id": 19,
-    "image": "/images/Chastberry (Vitex).jpeg",
+    "image": "/images/Chastberry (Vitex).webp",
     "title": "Chastberry (Vitex)",
     "description": "[{description}]",
     "price": "$9.00"
   },
   {
     "id": 20,
-    "image": "/images/Marshmallow.jpeg",
+    "image": "/images/Marshmallow.webp",
     "title": "Marshmallow",
     "description": "[{description}]",
     "price": "$10.00"
   },
   {
     "id": 21,
-    "image": "/images/Artemisia Abyssinica.jpeg",
+    "image": "/images/Artemisia Abyssinica.webp",
     "title": "Artemisia Abyssinica",
     "description": "[{description}]",
     "price": "$16.00"
   },
   {
     "id": 22,
-    "image": "/images/Fertility.jpeg",
+    "image": "/images/Fertility.webp",
     "title": "Fertility",
     "description": "[{description}]",
     "price": "$13.00"
   },
   {
     "id": 23,
-    "image": "/images/Lomishet.jpeg",
+    "image": "/images/Lomishet.webp",
     "title": "Lomishet",
     "description": "[{description}]",
     "price": "$11.00"
   },
   {
     "id": 24,
-    "image": "/images/Apricot Seed.jpeg",
+    "image": "/images/Apricot Seed.webp",
     "title": "Apricot Seed",
     "description": "[{description}]",
     "price": "$12.00"
   },
   {
     "id": 25,
-    "image": "/images/Fertility Booster.jpeg",
+    "image": "/images/Fertility Booster.webp",
     "title": "Fertility Booster",
     "description": "[{description}]",
     "price": "$18.00"
   },
   {
     "id": 26,
-    "image": "/images/Slippery Elm.jpeg",
+    "image": "/images/Slippery Elm.webp",
     "title": "Slippery Elm",
     "description": "[{description}]",
     "price": "$19.00"
   },
   {
     "id": 27,
-    "image": "/images/Uti Herbal Tea.jpeg",
+    "image": "/images/Uti Herbal Tea.webp",
     "title": "Uti Herbal Tea",
     "description": "[{description}]",
     "price": "$22.00"
   },
   {
     "id": 28,
-    "image": "/images/Yarrow Root.jpeg",
+    "image": "/images/Yarrow Root.webp",
     "title": "Yarrow Root",
     "description": "[{description}]",
     "price": "$28.00"
   },
   {
     "id": 29,
-    "image": "/images/Soursop Graviola.jpeg",
+    "image": "/images/Soursop Graviola.webp",
     "title": "Soursop Graviola",
     "description": "[{description}]",
     "price": "$25.00"
   },
   {
     "id": 30,
-    "image": "/images/Chamomile Herbal Tea.jpeg",
+    "image": "/images/Chamomile Herbal Tea.webp",
     "title": "Chamomile Herbal Tea",
     "description": "[{description}]",
     "price": "$30.00"
   },
   {
     "id": 31,
-    "image": "/images/Indian Sarsaparilla.jpeg",
+    "image": "/images/Indian Sarsaparilla.webp",
     "title": "Indian Sarsaparilla",
     "description": "[{description}]",
     "price": "$27.00"
   },
   {
     "id": 32,
-    "image": "/images/Baking Soda.jpeg",
+    "image": "/images/Baking Soda.webp",
     "title": "Baking Soda",
     "description": "[{description}]",
     "price": "$14.00"
   },
   {
     "id": 33,
-    "image": "/images/Dandelion Root.jpeg",
+    "image": "/images/Dandelion Root.webp",
     "title": "Dandelion Root",
     "description": "[{description}]",
     "price": "$15.00"
   },
   {
     "id": 34,
-    "image": "/images/Hawthorn Leaf and Flower.jpeg",
+    "image": "/images/Hawthorn Leaf and Flower.webp",
     "title": "Hawthorn Leaf and Flower",
     "description": "[{description}]",
     "price": "$18.00"
   },
   {
     "id": 35,
-    "image": "/images/Maca Powder.jpeg",
+    "image": "/images/Maca Powder.webp",
     "title": "Maca Powder",
     "description": "[{description}]",
     "price": "$13.00"
   },
   {
     "id": 36,
-    "image": "/images/Essiac Blend.jpeg",
+    "image": "/images/Essiac Blend.webp",
     "title": "Essiac Blend",
     "description": "[{description}]",
     "price": "$19.00"

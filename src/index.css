@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #f5f0eb;
+  --primary: #EEE4D0;
   --secondary: #e2e8e3;
   --accent: #16a34a;
 }
@@ -22,7 +22,7 @@ html {
 }
 
 body {
-  background-color: #f0f4f1;
+  background-color: #EEE4D0;
   color: #0b1f1a;
 }
 

@@ -23,7 +23,7 @@ export default function Reviews() {
   const scrollItems = [...testimonials, ...testimonials];
 
   return (
-    <section id="reviews" className="relative py-24 bg-[#f5f0eb] overflow-hidden">
+    <section id="reviews" className="relative py-24 bg-[#EEE4D0] overflow-hidden">
       
       {/* ── 15 LOGO WATERMARKS (ALIGNED FLOW) ── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-[0.25]">
@@ -51,8 +51,8 @@ export default function Reviews() {
         }}
       >
         {/* Soft edge fades so there are no sharp cuts at the 15% boundaries */}
-        <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-[#f5f0eb] to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#f5f0eb] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-[#EEE4D0] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#EEE4D0] to-transparent" />
       </div>
 
       <div className="relative z-10">
@@ -98,8 +98,8 @@ export default function Reviews() {
           </div>
 
           {/* Gradient Fades for Smoothness */}
-          <div className="absolute top-0 left-0 w-40 h-full bg-linear-to-r from-[#f5f0eb] to-transparent z-20" />
-          <div className="absolute top-0 right-0 w-40 h-full bg-linear-to-l from-[#f5f0eb] to-transparent z-20" />
+          <div className="absolute top-0 left-0 w-40 h-full bg-linear-to-r from-[#EEE4D0] to-transparent z-20" />
+          <div className="absolute top-0 right-0 w-40 h-full bg-linear-to-l from-[#EEE4D0] to-transparent z-20" />
         </div>
       </div>
 

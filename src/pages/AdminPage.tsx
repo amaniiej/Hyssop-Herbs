@@ -87,7 +87,7 @@ export default function AdminPage() {
   });
 
   const [productForm, setProductForm] = useState<Partial<Product>>({
-    title: "", description: "", price: "", image: "/images/product1.jpg", category: "Medicinal Herbs"
+    title: "", description: "", price: "", image: "/images/product1.webp", category: "Medicinal Herbs"
   });
 
   const [userForm, setUserForm] = useState<Partial<User>>({
@@ -105,9 +105,9 @@ export default function AdminPage() {
   ];
 
   const mockProducts: Product[] = [
-    { id: 1, title: "Papaya Leaf", description: "Rich in enzymes and antioxidants supporting healthy digestion.", price: "$12.00", image: "/images/Papaya Leaf.jpg", category: "Medicinal Herbs" },
-    { id: 2, title: "Mhyrr", description: "Premium natural resin traditionally used for purifying wellness rituals.", price: "$15.00", image: "/images/Mhyrr.jpg", category: "Essential Resins" },
-    { id: 3, title: "Ashwagandha", description: "Adaptogenic root supporting calmness, vitality, and balance.", price: "$11.00", image: "/images/Ashwagandha.jpg", category: "Medicinal Herbs" }
+    { id: 1, title: "Papaya Leaf", description: "Rich in enzymes and antioxidants supporting healthy digestion.", price: "$12.00", image: "/images/Papaya Leaf.webp", category: "Medicinal Herbs" },
+    { id: 2, title: "Mhyrr", description: "Premium natural resin traditionally used for purifying wellness rituals.", price: "$15.00", image: "/images/Mhyrr.webp", category: "Essential Resins" },
+    { id: 3, title: "Ashwagandha", description: "Adaptogenic root supporting calmness, vitality, and balance.", price: "$11.00", image: "/images/Ashwagandha.webp", category: "Medicinal Herbs" }
   ];
 
   const mockUsers: User[] = [
@@ -328,7 +328,7 @@ export default function AdminPage() {
           title: item.title || `Botanical Herb #${idx + 1}`,
           description: item.description || "[No description available]",
           price: item.price || "$10.00",
-          image: item.image || "/images/product1.jpg",
+          image: item.image || "/images/product1.webp",
           category: item.category || "Medicinal Herbs"
         }));
 
@@ -507,7 +507,7 @@ export default function AdminPage() {
     } else {
       setSelectedId(null);
       setProductForm({
-        title: "", description: "", price: "", image: "/images/product1.jpg", category: "Medicinal Herbs"
+        title: "", description: "", price: "", image: "/images/product1.webp", category: "Medicinal Herbs"
       });
     }
     setShowModal("product");
@@ -1244,7 +1244,7 @@ export default function AdminPage() {
                       value={productForm.image || ""}
                       onChange={e => setProductForm({ ...productForm, image: e.target.value })}
                       className="flex-1 bg-white/4 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono focus:outline-none focus:border-green-500/50 text-white placeholder-white/20"
-                      placeholder="e.g. /images/product1.jpg or external https:// link"
+                      placeholder="e.g. /images/product1.webp or external https:// link"
                     />
                     <label className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 text-[10px] uppercase font-black tracking-widest flex items-center justify-center cursor-pointer transition-all text-white shrink-0 active:scale-95">
                       {uploadingImg ? "Uploading..." : "Upload File"}
