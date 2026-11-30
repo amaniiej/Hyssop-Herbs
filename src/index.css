@@ -10,30 +10,19 @@ html {
   scroll-behavior: smooth;
 }
 
-.fade-in {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s ease;
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 body {
   background-color: #EEE4D0;
   color: #0b1f1a;
 }
 
-button {
-  transition: all 0.3s ease;
+/* Faster fade-in — 0.4s instead of 0.8s, smaller translateY */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-button:hover {
-  transform: scale(1.05);
-}
-
-html {
-  scroll-behavior: smooth;
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
