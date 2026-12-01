@@ -298,43 +298,22 @@ export default function Services() {
 
           {/* ─── CTA BUTTONS ─── */}
           <div className="flex flex-col items-center gap-8 mt-10">
-             <p className="text-gray-500 text-[11px] tracking-[0.3em] uppercase font-black">Begin your restoration</p>
-             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                
-                {/* SHOP NOW */}
-                <div onClick={() => navigate('/shop')} className="relative group cursor-pointer">
-                  <button className="relative px-12 py-5 bg-transparent border-none text-white font-black text-sm uppercase tracking-widest cursor-pointer z-10 transition-transform active:scale-95">
-                    Shop Now
-                    <div className="absolute inset-0 -z-10 rounded-full border border-green-400/30 transition-all duration-300 group-hover:border-green-300/50"
-                      style={{ background: 'linear-gradient(135deg, rgba(21,128,61,0.95) 0%, rgba(22,163,74,0.80) 50%, rgba(21,128,61,0.70) 100%)', backdropFilter: 'blur(12px)' }}
-                    />
-                    <div className="absolute inset-0 -z-10 rounded-full p-px"
-                      style={{
-                        background: 'linear-gradient(180deg, rgba(134,239,172,0.5) 0%, rgba(134,239,172,0) 60%)',
-                        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                        WebkitMaskComposite: 'xor'
-                      }}
-                    />
-                  </button>
-                </div>
-
-                {/* BOOK A CALL - Connected to handleBookCall instead of setShowCalendly */}
-                <div onClick={handleBookCall} className="relative group cursor-pointer">
-                  <button className="relative px-12 py-5 bg-transparent border-none text-white font-black text-sm uppercase tracking-widest cursor-pointer z-10 transition-transform active:scale-95">
-                    Book A Consultation Call
-                    <div className="absolute inset-0 -z-10 rounded-full border border-amber-400/30 transition-all duration-300 group-hover:border-amber-300/50"
-                      style={{ background: 'linear-gradient(135deg, rgba(180,83,9,0.95) 0%, rgba(217,119,6,0.80) 50%, rgba(180,83,9,0.70) 100%)', backdropFilter: 'blur(12px)' }}
-                    />
-                    <div className="absolute inset-0 -z-10 rounded-full p-px"
-                      style={{
-                        background: 'linear-gradient(180deg, rgba(251,191,36,0.5) 0%, rgba(251,191,36,0) 60%)',
-                        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                        WebkitMaskComposite: 'xor'
-                      }}
-                    />
-                  </button>
-                </div>
-             </div>
+            <p className="text-gray-500 text-[11px] tracking-[0.3em] uppercase font-black">Begin your restoration</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <button
+                onClick={() => navigate('/shop')}
+                className="flex items-center gap-2 px-7 py-3.5 bg-[#C6FF1A] text-[#0b1f1a] font-bold text-sm rounded-full cursor-pointer transition-all duration-300 hover:bg-[#d4ff4d] active:scale-95 shadow-[0_0_25px_rgba(198,255,26,0.35)]"
+              >
+                Shop Now
+                <span className="text-[#0b1f1a]/60">→</span>
+              </button>
+              <button
+                onClick={handleBookCall}
+                className="flex items-center gap-2 px-7 py-3.5 bg-transparent text-white font-bold text-sm rounded-full cursor-pointer border border-white/25 transition-all duration-300 hover:border-[#C6FF1A]/50 hover:text-[#C6FF1A] active:scale-95"
+              >
+                Book A Consultation Call
+              </button>
+            </div>
           </div>
         </div>
       </div>

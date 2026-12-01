@@ -69,32 +69,14 @@ export default function CTA() {
             ከዘመናዊው ሕይወት ጫጫታ ፈቀቅ ይበሉና የምድርን የፈውስ ጥበብ መልሰው ያግኙ። ወደ ጤና የሚወስደው ጉዞዎ በአንድ ዉሳኔ ብቻ ይጀምራል።
           </p>
 
-          {/* THE BUTTON: REWRITTEN WITH TANIADOU DNA */}
-          <div className="relative inline-block group cursor-pointer">
-            <button 
-              onClick={() => navigate('/shop')}
-              className="relative px-12 py-5 bg-transparent border-none text-white font-black uppercase tracking-[0.3em] text-[11px] cursor-pointer z-10 transition-transform active:scale-95"
-            >
-              Enter The Shop
-              
-              {/* 1. Base Layer (Inset Shadow & Glow) */}
-              <div className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-green-500/20 shadow-[inset_0_0_12px_rgba(74,222,128,0.4)] transition-all duration-300 group-hover:bg-green-500/40 group-hover:shadow-[0_0_25px_rgba(34,197,94,0.4)]" />
-              
-              {/* 2. Border Mask Layer */}
-              <div className="absolute inset-0 -z-10 rounded-full p-px" 
-                style={{
-                  background: 'linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%)',
-                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                  WebkitMaskComposite: 'xor'
-                }} 
-              />
-
-              {/* 3. Interactive Shimmer */}
-              <div className="absolute inset-0 w-full h-full rounded-full overflow-hidden pointer-events-none">
-                 <div className="absolute inset-0 w-1/2 h-full bg-white/10 -skew-x-45 -translate-x-full group-hover:animate-shimmer" />
-              </div>
-            </button>
-          </div>
+          {/* THE BUTTON */}
+          <button 
+            onClick={() => navigate('/shop')}
+            className="flex items-center gap-2 px-7 py-3.5 bg-[#C6FF1A] text-[#0b1f1a] font-bold text-sm rounded-full cursor-pointer transition-all duration-300 hover:bg-[#d4ff4d] active:scale-95 shadow-[0_0_25px_rgba(198,255,26,0.35)]"
+          >
+            Enter The Shop
+            <span className="text-[#0b1f1a]/60">→</span>
+          </button>
         </div>
 
         {/* Right Side: THE ROTATING SEAL */}
