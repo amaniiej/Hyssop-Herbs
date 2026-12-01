@@ -1,11 +1,6 @@
-import { useEffect, useRef} from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function Services() {
-  const canvasRef  = useRef<HTMLCanvasElement>(null);
-  const mouseRef   = useRef({ x: 0.5, y: 0.5 });
-  const targetRef  = useRef({ x: 0.5, y: 0.5 }); 
-  const sectionRef = useRef<HTMLDivElement>(null);
   const navigate   = useNavigate();
 
   // ─── UPDATED SERVICES WITH TRANSLATIONS ───
@@ -34,127 +29,9 @@ export default function Services() {
     rose:    { border: "rgba(251,113,133,0.20)", glow: "rgba(251,113,133,0.06)", dot: "#fb7185" },
   };
 
-  // ─── ALIGNED GRID FOR FLOWER LOGO WATERMARKS ───
-  const logoGrid = [
-    { t: '5%', l: '10%' }, { t: '5%', l: '50%' }, { t: '5%', l: '90%' },
-    { t: '25%', l: '30%' }, { t: '45%', l: '90%' },
-    { t: '85%', l: '10%' }, { t: '85%', l: '50%' }, { t: '85%', l: '90%' },
-    { t: '15%', l: '90%' }, { t: '75%', l: '5%' }
-  ];
-
-  // ─── STRIPE REDIRECT LOGIC ───
   const handleBookCall = () => {
     window.location.href = "https://book.stripe.com/test_28E5kw2mIgaafi51Vr8Zq00";
   };
-
-  // ─── CANVAS ANIMATION LOGIC ───
-  useEffect(() => {
-    const canvas  = canvasRef.current;
-    const section = sectionRef.current;
-    if (!canvas || !section) return;
-    const ctx = canvas.getContext("2d")!;
-    let raf: number;
-
-    const resize = () => {
-      canvas.width  = section.offsetWidth;
-      canvas.height = section.offsetHeight;
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(section);
-
-    // Detect mobile screens to optimize listeners
-    const isMobile = window.innerWidth < 1024;
-
-    const onMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-      targetRef.current = {
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top)  / rect.height,
-      };
-    };
-
-    // Skip attaching expensive move listener on mobile
-    if (!isMobile) {
-      section.addEventListener("mousemove", onMove);
-    }
-
-    const orbs = [
-      { cx: 0.22, cy: 0.40, ax: 0.11, ay: 0.07, pX: 88,  pY: 72,  hue: 148, a: 0.12, r: 0.50 },
-      { cx: 0.75, cy: 0.58, ax: 0.09, ay: 0.08, pX: 105, pY: 82,  hue: 158, a: 0.09, r: 0.46 },
-      { cx: 0.50, cy: 0.80, ax: 0.07, ay: 0.05, pX: 68,  pY: 92,  hue: 140, a: 0.07, r: 0.38 },
-    ];
-
-    let isVisible = false;
-
-    const draw = (now: number) => {
-      if (!isVisible) return;
-
-      const s = now / 1000;
-      const W = canvas.width;
-      const H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      // Re-evaluate mobile state during resize events
-      const isMobileNow = window.innerWidth < 1024;
-
-      for (const o of orbs) {
-        // If mobile, keep bubbles beautifully static (timeFactor = 0) so they don't consume CPU
-        const timeFactor = isMobileNow ? 0 : s;
-
-        const x = (o.cx + Math.sin((timeFactor / o.pX) * Math.PI * 2) * o.ax) * W;
-        const y = (o.cy + Math.cos((timeFactor / o.pY) * Math.PI * 2) * o.ay) * H;
-        const r = o.r * Math.max(W, H);
-        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0,    `hsla(${o.hue},68%,42%,${o.a})`);
-        g.addColorStop(0.45, `hsla(${o.hue},62%,38%,${o.a * 0.3})`);
-        g.addColorStop(1,    `hsla(${o.hue},55%,32%,0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // ─── OPTIMIZATION: Skip requestAnimationFrame loop entirely on mobile ───
-      if (isMobileNow) {
-        return;
-      }
-
-      const ease = 0.03;
-      mouseRef.current.x += (targetRef.current.x - mouseRef.current.x) * ease;
-      mouseRef.current.y += (targetRef.current.y - mouseRef.current.y) * ease;
-      const mx = mouseRef.current.x * W;
-      const my = mouseRef.current.y * H;
-      const mo = ctx.createRadialGradient(mx, my, 0, mx, my, W * 0.30);
-      mo.addColorStop(0,   "rgba(74,222,128,0.08)");
-      mo.addColorStop(0.5, "rgba(52,211,153,0.03)");
-      mo.addColorStop(1,   "rgba(52,211,153,0)");
-      ctx.fillStyle = mo;
-      ctx.beginPath();
-      ctx.arc(mx, my, W * 0.30, 0, Math.PI * 2);
-      ctx.fill();
-
-      raf = requestAnimationFrame(draw);
-    };
-
-    // Only run the loop when the section is on screen
-    const io = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-      if (isVisible) {
-        raf = requestAnimationFrame(draw);
-      } else {
-        cancelAnimationFrame(raf);
-      }
-    });
-    io.observe(section);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      section.removeEventListener("mousemove", onMove);
-      ro.disconnect();
-    };
-  }, []);
 
   return (
     <section id="services" className="relative overflow-hidden flex flex-col justify-center bg-[#EEE4D0]">
@@ -186,44 +63,11 @@ export default function Services() {
         </div>
       </div>
 
-      <div ref={sectionRef} className="relative px-4 pt-16 pb-28 flex flex-col justify-center z-10">
-        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" style={{ mixBlendMode: "screen" }} />
+      <div ref={undefined} className="relative px-4 pt-16 pb-28 flex flex-col justify-center z-10">
 
-        {/* ── GREEN-YELLOWY BACKDROP WITH RICHER SOFT SHADES (FAQ STYLE - 15% bounds) ── */}
-        <div 
-          className="absolute top-[15%] bottom-[15%] left-0 right-0 z-0 pointer-events-none overflow-hidden"
-          style={{
-            background: "linear-gradient(135deg, #cbd9b2 0%, #ebecbe 50%, #c4dbb9 100%)", // Richer green-yellow backdrop
-          }}
-        >
-          {/* Soft edge fade overlays to prevent sharp transitions */}
-          <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#EEE4D0] to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#EEE4D0] to-transparent" />
-          
-          {/* Layered smooth glowing "shades" */}
-          <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full mix-blend-multiply animate-pulse-slow" />
-          <div className="absolute bottom-[20%] right-1/4 w-100 h-100 bg-yellow-400/30 blur-[90px] rounded-full mix-blend-multiply animate-pulse-slow delay-700" />
-        </div>
-
-        {/* ── FLOWER LOGO WATERMARKS (ALIGNED FLOW - Opacity reduced for light background) ── */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-[0.04]">
-          {logoGrid.map((pos, i) => (
-            <img 
-              key={i}
-              src="/images/hysspo-bg-preview.png" 
-              className="absolute select-none"
-              style={{ 
-                top: pos.t, 
-                left: pos.l, 
-                width: '150px',
-                transform: 'translate(60%, -40%) rotate(-15deg)' 
-              }}
-              alt="" 
-            />
-          ))}
-        </div>
-
-        <div className="absolute inset-0 z-0 pointer-events-none" style={{ background: "radial-gradient(circle at 50% 45%, rgba(34,197,94,0.05) 0%, transparent 65%)" }} />
+        {/* Static ambient glow — no canvas, no RAF */}
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-green-500/8 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-yellow-400/5 blur-[100px] rounded-full pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full">
           {/* Header */}
@@ -321,13 +165,6 @@ export default function Services() {
       <style>{`
         @keyframes pill-float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
         @keyframes halo-breathe { 0%, 100% { opacity: 0.5; transform: scale(1.2); } 50% { opacity: 0; transform: scale(1.5); } }
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 0.7; transform: scale(1); }
-          50% { opacity: 1; transform: scale(1.03); }
-        }
-        .animate-pulse-slow {
-          animation: pulse-slow 8s ease-in-out infinite;
-        }
       `}</style>
     </section>
   );

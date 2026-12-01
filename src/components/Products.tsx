@@ -114,23 +114,22 @@ export default function Products() {
 
           {/* ── MARQUEE ── */}
           <div className="relative flex overflow-hidden">
-            <div className="flex animate-products-marquee hover-parent py-8 px-4">
+            <div className="flex animate-products-marquee hover-parent py-6">
               {scrollItems.map((product, idx) => (
                 <div
                   key={idx}
-                  className="product-card relative shrink-0 mx-5 cursor-pointer group"
+                  className="product-card relative shrink-0 mx-3 cursor-pointer group"
                   onClick={() => setSelectedProduct(product)}
                 >
                   <div
-                    className="relative overflow-hidden rounded-[28px] transition-all duration-500 group-hover:shadow-[0_20px_40px_rgba(27,68,51,0.2)]"
+                    className="relative overflow-hidden rounded-[22px] transition-all duration-500 group-hover:shadow-[0_16px_32px_rgba(27,68,51,0.25)]"
                     style={{
-                      width: "280px",
-                      height: "340px",
+                      width: "220px",
+                      height: "280px",
                       background: "linear-gradient(145deg, #1c4d3b 0%, #123326 100%)",
                       border: "1px solid rgba(34,197,94,0.15)"
                     }}
                   >
-                    {/* Image */}
                     <div className="relative h-[58%] w-full overflow-hidden">
                       <img
                         src={product.image}
@@ -139,15 +138,13 @@ export default function Products() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#123326] via-[#123326]/50 to-transparent" />
                     </div>
-
-                    {/* Info */}
-                    <div className="px-5 py-4">
-                      <h3 className="text-base font-serif text-white mb-1 group-hover:text-[#C6FF1A] transition-colors line-clamp-1">{product.title}</h3>
-                      <p className="text-gray-500 text-[8px] tracking-[0.3em] uppercase mb-3">{product.category}</p>
+                    <div className="px-4 py-3">
+                      <h3 className="text-sm font-serif text-white mb-1 group-hover:text-[#C6FF1A] transition-colors line-clamp-1">{product.title}</h3>
+                      <p className="text-gray-500 text-[7px] tracking-[0.3em] uppercase mb-3">{product.category}</p>
                       <div className="flex items-center justify-between">
-                        <p className="text-base font-bold text-[#C6FF1A]">{product.price}</p>
-                        <div className="w-7 h-7 rounded-full bg-[#C6FF1A]/10 border border-[#C6FF1A]/30 flex items-center justify-center text-[#C6FF1A] group-hover:bg-[#C6FF1A] group-hover:text-[#1B4433] transition-all duration-300">
-                          <span className="text-xs">→</span>
+                        <p className="text-sm font-bold text-[#C6FF1A]">{product.price}</p>
+                        <div className="w-6 h-6 rounded-full bg-[#C6FF1A]/10 border border-[#C6FF1A]/30 flex items-center justify-center text-[#C6FF1A] group-hover:bg-[#C6FF1A] group-hover:text-[#1B4433] transition-all duration-300">
+                          <span className="text-[10px]">→</span>
                         </div>
                       </div>
                     </div>
@@ -155,10 +152,6 @@ export default function Products() {
                 </div>
               ))}
             </div>
-
-            {/* Edge fades — same as Reviews */}
-            <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-[#EEE4D0] to-transparent z-20 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-[#EEE4D0] to-transparent z-20 pointer-events-none" />
           </div>
 
           {/* Browse button */}
@@ -182,7 +175,7 @@ export default function Products() {
           100% { transform: translateX(-50%); }
         }
         .animate-products-marquee {
-          animation: products-marquee 18s linear infinite;
+          animation: products-marquee 28s linear infinite;
         }
         .animate-products-marquee:hover {
           animation-play-state: paused;
