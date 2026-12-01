@@ -62,8 +62,8 @@ export default function ContactPage() {
 
       {/* Static ambient glows — same as About page */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] bg-[#EEE4D0]/5 blur-[150px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#C6FF1A]/3 blur-[130px] rounded-full" />
+        <div className="absolute top-[-10%] left-[-5%] w-150 h-150 bg-[#EEE4D0]/5 blur-[150px] rounded-full" />
+        <div className="absolute bottom-[-10%] right-[-5%] w-125 h-125 bg-[#C6FF1A]/3 blur-[130px] rounded-full" />
       </div>
  
       <main className="relative z-10 grow flex items-center pt-20 md:pt-32 pb-12 px-6">

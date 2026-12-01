@@ -710,7 +710,7 @@ export default function Shop() {
             {currentProducts.map(product => (
               <div key={product.id} className="group w-full perspective-distant">
                 <div
-                  className="relative h-60 sm:h-75 rounded-[24px] sm:rounded-[35px] overflow-hidden cursor-pointer transition-all duration-700 ease-out transform-gpu transform-3d group-hover:transform-[rotateY(10deg)_rotateX(2deg)] group-hover:shadow-[rgba(34,197,94,0.15)_-15px_30px_40px_0px]"
+                  className="relative h-60 sm:h-75 rounded-3xl sm:rounded-[35px] overflow-hidden cursor-pointer transition-all duration-700 ease-out transform-gpu transform-3d group-hover:transform-[rotateY(10deg)_rotateX(2deg)] group-hover:shadow-[rgba(34,197,94,0.15)_-15px_30px_40px_0px]"
                   style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))", border: "1px solid rgba(255,255,255,0.08)" }}
                 >
                   <div className="absolute inset-1.5 sm:inset-2 rounded-[18px] sm:rounded-[28px] bg-white/2 backdrop-blur-[3px] overflow-hidden transform-[translateZ(25px)]">

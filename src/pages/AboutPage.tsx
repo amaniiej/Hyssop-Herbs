@@ -133,10 +133,10 @@ export default function AboutPage() {
                 fully dedicated to herbal medicine, nutrition, and natural wellness.
               </p>
               <div className="mt-8 relative">
-                <div className="absolute -inset-1 rounded-[2rem] bg-[#C6FF1A]/8 blur-sm pointer-events-none" />
+                <div className="absolute -inset-1 rounded-4xl bg-[#C6FF1A]/8 blur-sm pointer-events-none" />
                 <img
                   src="/images/Addis-herb.webp"
-                  className="relative w-full rounded-[2rem] border border-[#C6FF1A]/15 object-cover shadow-xl"
+                  className="relative w-full rounded-4xl border border-[#C6FF1A]/15 object-cover shadow-xl"
                   alt="Addis Limenih"
                   style={{ maxHeight: "360px", objectPosition: "center top" }}
                 />
@@ -218,8 +218,8 @@ export default function AboutPage() {
             </div>
 
             {/* Edge fades */}
-            <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-[#1B4433] to-transparent z-10 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#1B4433] to-transparent z-10 pointer-events-none" />
+            <div className="absolute top-0 left-0 w-24 h-full bg-linear-to-r from-[#1B4433] to-transparent z-10 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-24 h-full bg-linear-to-l from-[#1B4433] to-transparent z-10 pointer-events-none" />
           </div>
         </section>
 
@@ -228,7 +228,7 @@ export default function AboutPage() {
       {/* Video modal */}
       {activeVideo && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-md p-4"
+          className="fixed inset-0 z-9999 flex items-center justify-center bg-black/95 backdrop-blur-md p-4"
           onClick={() => setActiveVideo(null)}
         >
           <button className="absolute top-8 right-8 text-white text-3xl hover:rotate-90 transition-all cursor-pointer">
