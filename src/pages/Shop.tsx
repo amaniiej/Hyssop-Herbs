@@ -706,34 +706,34 @@ export default function Shop() {
 
         {/* Product grid */}
         {currentProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-8">
             {currentProducts.map(product => (
-              <div key={product.id} className="group w-full max-w-70 perspective-distant">
+              <div key={product.id} className="group w-full perspective-distant">
                 <div
-                  className="relative h-75 rounded-[35px] overflow-hidden cursor-pointer transition-all duration-700 ease-out transform-gpu transform-3d group-hover:transform-[rotateY(10deg)_rotateX(2deg)] group-hover:shadow-[rgba(34,197,94,0.15)_-15px_30px_40px_0px]"
+                  className="relative h-60 sm:h-75 rounded-[24px] sm:rounded-[35px] overflow-hidden cursor-pointer transition-all duration-700 ease-out transform-gpu transform-3d group-hover:transform-[rotateY(10deg)_rotateX(2deg)] group-hover:shadow-[rgba(34,197,94,0.15)_-15px_30px_40px_0px]"
                   style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))", border: "1px solid rgba(255,255,255,0.08)" }}
                 >
-                  <div className="absolute inset-2 rounded-[28px] bg-white/2 backdrop-blur-[3px] overflow-hidden transform-[translateZ(25px)]">
+                  <div className="absolute inset-1.5 sm:inset-2 rounded-[18px] sm:rounded-[28px] bg-white/2 backdrop-blur-[3px] overflow-hidden transform-[translateZ(25px)]">
                     <div className="relative h-[55%] w-full overflow-hidden">
                       <img
                         src={product.image}
                         className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110 grayscale-20 group-hover:grayscale-0"
                         alt={product.title}
                         loading="lazy"
-                        onError={e => { (e.currentTarget as HTMLImageElement).src = "/images/hysspo-bg-preview.png"; }}
+                        onError={e => { (e.currentTarget as HTMLImageElement).src = "/images/hysspo-bg-preview.webp"; }}
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-[#0b1f1a] to-transparent opacity-40" />
                     </div>
-                    <div className="px-5 py-4">
-                      <h3 className="text-lg font-serif text-white mb-0.5 truncate">{product.title}</h3>
-                      <p className="text-[8px] tracking-[0.3em] uppercase text-gray-500 mb-3">
+                    <div className="px-3 sm:px-5 py-2.5 sm:py-4">
+                      <h3 className="text-sm sm:text-lg font-serif text-white mb-0.5 truncate">{product.title}</h3>
+                      <p className="text-[7px] sm:text-[8px] tracking-[0.3em] uppercase text-gray-500 mb-2 sm:mb-3">
                         {product.category ?? "Medicinal Herbs"}
                       </p>
                       <div className="flex items-center justify-between">
-                        <p className="text-base font-bold text-[#C6FF1A]">{product.price}</p>
+                        <p className="text-sm sm:text-base font-bold text-[#C6FF1A]">{product.price}</p>
                         <button
                           onClick={e => { e.stopPropagation(); addToCart(product); setCartOpen(true); }}
-                          className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-[10px] text-white/40 hover:text-green-400 hover:border-green-400/50 transition-all cursor-pointer"
+                          className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/10 flex items-center justify-center text-[10px] text-white/40 hover:text-green-400 hover:border-green-400/50 transition-all cursor-pointer"
                           title="Add to cart"
                         >+</button>
                       </div>
