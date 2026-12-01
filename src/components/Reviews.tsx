@@ -84,12 +84,8 @@ export default function Reviews() {
                   </div>
                   
                   <div className="mt-6 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 font-bold text-xs">
-                      {review.name.charAt(0)}
-                    </div>
                     <div>
-                      <p className="second-text font-bold text-[#0b1f1a] text-sm">{review.name}</p>
-                      <p className="second-text text-green-400/60 uppercase tracking-widest text-[9px] font-black">{review.herb}</p>
+                      <p className="second-text text-[#0b1f1a]/70 uppercase tracking-widest text-[9px] font-black">{review.herb}</p>
                     </div>
                   </div>
                 </div>
