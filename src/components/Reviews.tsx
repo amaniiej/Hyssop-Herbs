@@ -2,15 +2,15 @@ import { FaStar } from "react-icons/fa";
 
 export default function Reviews() {
   const testimonials = [
-    { name: "Mekdes", herb: "Agrimony Herb", text: "The Agrimony infusion has been a game-changer for my digestion. I feel lighter and more balanced." },
-    { name: "Yared", herb: "Artemisia Abyssinica", text: "Incredible quality. The Artemisia has a profound energy that cleared my paths like nothing else." },
-    { name: "Dawit", herb: "Ashwagandha", text: "Finally, a natural way to manage stress. This Ashwagandha is pure potency. My sleep has doubled." },
-    { name: "Mena", herb: "Calendula Flower", text: "These flowers make the most soothing oil. It’s like a warm, healing hug from nature itself." },
-    { name: "Senite", herb: "Blood Purifier Blend", text: "I noticed a difference in my skin clarity within two weeks. Truly healing from the inside out." },
-    { name: "Mahder", herb: "Castor Oil", text: "Liquid gold. My hair feels thicker and my skin is glowing. Exceptional cold-pressed purity." },
-    { name: "Abeba", herb: "Chasteberry", text: "A sacred gift for women's wellness. For the first time in years, my cycle feels regulated." },
-    { name: "Mentesnot", herb: "Colon Cleanser", text: "Gentle yet effective. It helped me reset my system after months of feeling sluggish. A must-have." }
-  ];
+    { name: "Customer", herb: "Hormonal Balance", text: "I went over six months without my period due to an irregular cycle. After using Addis's herbal products, my period finally returned. I'm so happy and grateful. Thank you, Addis!" },
+    { name: "Customer", herb: "Liver Support", text: "I had gallstones and couldn't get comfortable in any way for a long time. After I tried your herbs I felt real relief in one month. Thank you, Addis!" },
+    { name: "Customer", herb: "Women's Wellness", text: "My hot flashes kept coming and going, and they were painful. Within a week I felt relief, and within two weeks I had total relief. You worked magic for me, Addis!" },
+    { name: "Customer", herb: "Gut Health", text: "For a long time, people asked when my baby was due — but I wasn't pregnant, just painfully bloated. Nothing helped until the herb I got from you. Now I finally feel like myself." },
+    { name: "Customer", herb: "Hormonal Balance", text: "I went over six months without my period due to an irregular cycle. After using Addis's herbal products, my period finally returned. I'm so happy and grateful. Thank you, Addis!" },
+    { name: "Customer", herb: "Liver Support", text: "I had gallstones and couldn't get comfortable in any way for a long time. After I tried your herbs I felt real relief in one month. Thank you, Addis!" },
+    { name: "Customer", herb: "Women's Wellness", text: "My hot flashes kept coming and going, and they were painful. Within a week I felt relief, and within two weeks I had total relief. You worked magic for me, Addis!" },
+    { name: "Customer", herb: "Gut Health", text: "For a long time, people asked when my baby was due — but I wasn't pregnant, just painfully bloated. Nothing helped until the herb I got from you. Now I finally feel like myself." }
+  ]
 
   // Logic for the Aligned Grid of 15 Logos
   const logoGrid = [

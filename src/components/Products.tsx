@@ -49,8 +49,8 @@ export default function Products() {
     { id: 4, title: "Women's Cleansing", category: "Medicinal Herbs", price: "$11.00", image: "/images/WOMENs CLEANSING.webp",     description: "A deeply restorative and gentle blend crafted specifically for women's holistic wellness. Formulated to support natural cleansing, hormonal balance, and inner vitality." },
   ];
 
-  // Double the array so the marquee loops seamlessly
-  const scrollItems = [...products, ...products];
+  // Repeat 4x so the loop is always seamless regardless of screen width
+  const scrollItems = [...products, ...products, ...products, ...products];
 
   const modal = selectedProduct ? createPortal(
     <div
@@ -69,7 +69,7 @@ export default function Products() {
         </button>
         <div className="md:w-5/12 h-56 md:h-auto relative shrink-0">
           <img src={selectedProduct.image} className="w-full h-full object-cover" alt={selectedProduct.title} />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0b1f1a]/40" />
+          <div className="absolute inset-0 bg-linear-to-r from-transparent to-[#0b1f1a]/40" />
         </div>
         <div className="relative z-10 md:w-7/12 p-10 md:p-14 flex flex-col justify-between">
           <div className="mb-8">
@@ -100,8 +100,8 @@ export default function Products() {
       <section ref={sectionRef} id="products" className="relative py-20 bg-[#EEE4D0] overflow-hidden">
 
         {/* Subtle background glows */}
-        <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-green-500/8 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-emerald-600/6 blur-[110px] rounded-full pointer-events-none" />
+        <div className="absolute top-[-10%] right-[-10%] w-150 h-150 bg-green-500/8 blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-[-10%] left-[-10%] w-125 h-125 bg-emerald-600/6 blur-[110px] rounded-full pointer-events-none" />
 
         <div className="relative z-10">
           {/* Header */}
@@ -136,7 +136,7 @@ export default function Products() {
                         alt={product.title}
                         className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#123326] via-[#123326]/50 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-[#123326] via-[#123326]/50 to-transparent" />
                     </div>
                     <div className="px-4 py-3">
                       <h3 className="text-sm font-serif text-white mb-1 group-hover:text-[#C6FF1A] transition-colors line-clamp-1">{product.title}</h3>
@@ -172,7 +172,7 @@ export default function Products() {
       <style>{`
         @keyframes products-marquee {
           0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          100% { transform: translateX(-25%); }
         }
         .animate-products-marquee {
           animation: products-marquee 28s linear infinite;

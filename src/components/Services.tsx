@@ -66,8 +66,8 @@ export default function Services() {
       <div ref={undefined} className="relative px-4 pt-16 pb-28 flex flex-col justify-center z-10">
 
         {/* Static ambient glow — no canvas, no RAF */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-green-500/8 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-yellow-400/5 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/4 w-125 h-125 bg-green-500/8 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-100 h-100 bg-yellow-400/5 blur-[100px] rounded-full pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full">
           {/* Header */}
@@ -153,7 +153,7 @@ export default function Services() {
               </button>
               <button
                 onClick={handleBookCall}
-                className="flex items-center gap-2 px-7 py-3.5 bg-transparent text-white font-bold text-sm rounded-full cursor-pointer border border-white/25 transition-all duration-300 hover:border-[#C6FF1A]/50 hover:text-[#C6FF1A] active:scale-95"
+                className="flex items-center gap-2 px-7 py-3.5 bg-[#1B4433] text-[#EEE4D0] font-bold text-sm rounded-full cursor-pointer border border-[#EEE4D0]/20 transition-all duration-300 hover:bg-[#EEE4D0] hover:text-[#1B4433] active:scale-95"
               >
                 Book A Consultation Call
               </button>
