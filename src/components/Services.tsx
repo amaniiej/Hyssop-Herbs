@@ -85,9 +85,9 @@ export default function Services() {
           {services.map((svc, i) => {
           const ac = accentMap[svc.accent];
           return (
-          <div key={i} className="group relative cursor-default" style={{ animation: `pill-float ${11 + (i % 6)}s ease-in-out infinite`, animationDelay: `${i * 0.35}s` }}>
-          {/* Outer halo glow - stronger on white */}
-          <div className="absolute inset-0 rounded-full pointer-events-none" style={{ border: `2px solid ${ac.border}`, animation: `halo-breathe ${7 + (i % 4)}s ease-in-out infinite`, animationDelay: `${i * 0.5}s`, transform: "scale(1.22)", filter: "blur(2px)", opacity: 0.6 }} />
+          <div key={i} className="group relative cursor-default">
+          {/* Outer halo glow — static (animated halo was lagging scroll) */}
+          <div className="absolute inset-0 rounded-full pointer-events-none" style={{ border: `2px solid ${ac.border}`, transform: "scale(1.22)", filter: "blur(2px)", opacity: 0.6 }} />
 
           {/* Main bubble - dark gradient for white background visibility */}
           <div className="relative flex flex-col items-center gap-1 rounded-full backdrop-blur-xl transition-all duration-700 overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_0_20px_rgba(0,0,0,0.4)] border border-white/10"

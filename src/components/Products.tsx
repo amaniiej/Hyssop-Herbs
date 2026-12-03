@@ -181,10 +181,10 @@ export default function Products() {
           animation-play-state: paused;
         }
         .hover-parent:hover .product-card:not(:hover) {
-          filter: blur(3px);
+          /* blur removed — was lagging the whole page; opacity+scale is cheap */
           transform: scale(0.96);
           opacity: 0.6;
-          transition: all 400ms;
+          transition: transform 300ms ease, opacity 300ms ease;
         }
         @keyframes fadeIn {
           from { opacity: 0; transform: scale(0.98); }

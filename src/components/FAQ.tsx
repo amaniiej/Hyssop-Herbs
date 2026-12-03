@@ -59,9 +59,9 @@ export default function FAQ() {
         <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#EEE4D0] to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#EEE4D0] to-transparent" />
         
-        {/* Layered smooth glowing "shades" - Increased opacity by 30% for a stronger color wash */}
-        <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full mix-blend-multiply animate-pulse-slow" />
-        <div className="absolute bottom-[20%] right-1/4 w-100 h-100 bg-yellow-400/30 blur-[90px] rounded-full mix-blend-multiply animate-pulse-slow delay-700" />
+        {/* Layered smooth glowing "shades" — static (animated pulse was lagging scroll) */}
+        <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full mix-blend-multiply" />
+        <div className="absolute bottom-[20%] right-1/4 w-100 h-100 bg-yellow-400/30 blur-[90px] rounded-full mix-blend-multiply" />
       </div>
 
       {/* ── BACKGROUND WATERMARKS & TIMELINE LINES ── */}
@@ -81,8 +81,7 @@ export default function FAQ() {
               key={idx} 
               className={`text-[12rem] md:text-[18rem] font-black leading-[0.8] text-amber-600/10 select-none ${item.rot} transition-all duration-700`}
               style={{ 
-                textShadow: '0 0 50px rgba(245,158,11,0.1)',
-                animation: `float-letter 8s ease-in-out infinite ${item.delay}`
+                textShadow: '0 0 50px rgba(245,158,11,0.1)'
               }}
             >
               {item.char}

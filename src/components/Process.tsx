@@ -144,7 +144,7 @@ export default function Process() {
               </div>
 
               <div className="relative shrink-0 flex items-center justify-center w-24 h-24">
-                <div className="absolute inset-0 border border-green-500/30 rounded-full animate-ping opacity-30" />
+                <div className="absolute inset-0 border border-green-500/30 rounded-full opacity-30" />
                 <div className="w-16 h-16 rounded-4xl bg-white/3 backdrop-blur-xl border border-green-500/20 flex items-center justify-center text-[#0b1f1a] text-2xl shadow-2xl z-10 transition-transform group-hover:scale-110">
                    {step.icon}
                 </div>

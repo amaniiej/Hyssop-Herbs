@@ -1,17 +1,19 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function CTA() {
   const navigate = useNavigate();
-  const [rotation, setRotation] = useState(0);
+  const sealRef = useRef<HTMLDivElement>(null);
 
-  // Rotate the "Seal" based on scroll for a premium interactive feel
+  // Rotate the "Seal" based on scroll — direct DOM update, no re-render per frame
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          setRotation(window.scrollY * 0.2);
+          if (sealRef.current) {
+            sealRef.current.style.transform = `rotate(${window.scrollY * 0.2}deg)`;
+          }
           ticking = false;
         });
         ticking = true;
@@ -83,8 +85,9 @@ export default function CTA() {
         <div className="relative flex-1 flex justify-center items-center">
           
           <div 
+            ref={sealRef}
             className="w-64 h-64 md:w-80 md:h-80 relative flex items-center justify-center"
-            style={{ transform: `rotate(${rotation}deg)` }}
+            style={{ willChange: "transform" }}
           >
             <svg viewBox="0 0 100 100" className="w-full h-full">
               <path
