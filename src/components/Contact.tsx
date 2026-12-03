@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaEnvelope, FaInstagram, FaWhatsapp, FaPaperPlane } from "react-icons/fa";
 import { createClient } from "@supabase/supabase-js";
 
@@ -13,25 +13,25 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "251952161260");
+  const sectionRef = useRef<HTMLElement>(null);
+  const fetched = useRef(false);
 
+  // Only fetch WhatsApp number when section enters viewport — not on page load
   useEffect(() => {
-    async function loadWhatsappNumber() {
-      try {
+    const section = sectionRef.current;
+    if (!section) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !fetched.current) {
+        fetched.current = true;
+        io.disconnect();
         if (supabase) {
-          const { data, error } = await supabase
-            .from("settings")
-            .select("value")
-            .eq("key", "whatsapp_number")
-            .single();
-          if (!error && data) {
-            setWhatsappNumber(data.value);
-          }
+          supabase.from("settings").select("value").eq("key", "whatsapp_number").single()
+            .then(({ data, error }) => { if (!error && data) setWhatsappNumber(data.value); });
         }
-      } catch (err) {
-        console.warn("Failed to load WhatsApp setting from DB:", err);
       }
-    }
-    loadWhatsappNumber();
+    }, { rootMargin: "200px" });
+    io.observe(section);
+    return () => io.disconnect();
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -46,7 +46,7 @@ export default function Contact() {
     window.open(whatsappUrl, "_blank");
   };
   return (
-    <section id="contact" className="relative py-16 px-6 bg-[#0b1f1a] overflow-hidden">
+    <section ref={sectionRef} id="contact" className="relative py-16 px-6 bg-[#0b1f1a] overflow-hidden">
       
       {/* --- DYNAMIC GRADIENT RADIANCE --- */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-100 bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none" />

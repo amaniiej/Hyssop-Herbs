@@ -18,6 +18,8 @@ export default function Hero() {
           src="/images/hero-img.webp"
           alt=""
           className="w-full h-full object-cover"
+          fetchPriority="high"
+          decoding="sync"
           style={{
             objectPosition: "center center",
             transform: "scale(0.976)",
