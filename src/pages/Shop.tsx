@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { FaChevronLeft, FaChevronRight, FaShoppingBag, FaTrash, FaMinus, FaPlus, FaCheckCircle, FaSearch, FaTimes } from "react-icons/fa";
 import { createClient } from "@supabase/supabase-js";
+import { loadCatalog, createCheckout, buildWhatsAppOrderUrl, type CatalogProduct } from "../lib/checkout";
 
 // ── Real product data — bundled at build time by Vite, cannot fail at runtime ──
 import productsData from "../data/products.json";
@@ -24,9 +25,12 @@ const supabase = (SUPABASE_URL && SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL")
 // ─────────────────────────────────────────────────────────
 interface Product {
   id: number;
+  uuid?: string;      // hyssop_products id — present when loaded from the live catalog
   title: string;
-  category?: string;   // optional — your JSON may not have it
-  price: string;
+  category?: string;  // optional — your JSON may not have it
+  price: string;      // display price (ETB when uuid is present, e.g. "1,980 ETB")
+  priceEtb?: number;  // numeric ETB — used for the cart total / Chapa
+  priceUsd?: number;
   description: string;
   image: string;
 }
@@ -55,6 +59,7 @@ export default function Shop() {
   // ── Dynamic products state (loads from Supabase, falls back to JSON) ──
   const [products, setProducts] = useState<Product[]>([]);
   const [lastOrderId, setLastOrderId] = useState<number | null>(null);
+  const [orderRef, setOrderRef] = useState<string | null>(null);   // real tx_ref (HY-N) when the server order was created
   const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "251952161260");
 
   useEffect(() => {
@@ -79,6 +84,27 @@ export default function Shop() {
 
   useEffect(() => {
     async function loadProducts() {
+      // 1. Live catalog (hyssop_products + ETB prices) — uuid-backed, Chapa-ready
+      try {
+        const catalog: CatalogProduct[] = await loadCatalog();
+        if (catalog.length > 0) {
+          setProducts(catalog.map((p, i) => ({
+            id: i + 1,
+            uuid: p.uuid,
+            title: p.title,
+            description: p.description,
+            image: p.image,
+            category: p.category,
+            price: `${p.priceEtb.toLocaleString("en-US")} ETB`,
+            priceEtb: p.priceEtb,
+            priceUsd: p.priceUsd,
+          })));
+          return;
+        }
+      } catch (err) {
+        console.warn("Live catalog unavailable, falling back:", err);
+      }
+      // 2. Legacy Supabase products table (no uuid — WhatsApp flow only)
       try {
         if (supabase) {
           const { data, error } = await supabase
@@ -100,7 +126,7 @@ export default function Shop() {
       } catch (err) {
         console.warn("Failed to load products from Supabase, using fallback:", err);
       }
-      // Fallback
+      // 3. Bundled JSON (no uuid — WhatsApp flow only)
       setProducts((productsData as Product[]).map(p => ({
         ...p,
         category: p.category ?? "Medicinal Herbs",
@@ -183,7 +209,18 @@ export default function Shop() {
   }, [cart]);
 
   const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
-  const cartTotal = cart.reduce((s, i) => s + parseFloat(i.price.replace("$", "")) * i.quantity, 0);
+  // ETB total when items come from the live catalog; USD otherwise (WhatsApp-only items)
+  const cartIsEtb = cart.every(i => typeof i.priceEtb === "number");
+  const cartTotal = cart.reduce((s, i) =>
+    typeof i.priceEtb === "number"
+      ? s + i.priceEtb * i.quantity
+      : s + parseFloat(i.price.replace(/[^0-9.]/g, "")) * i.quantity
+  , 0);
+  const cartTotalLabel = cart.length === 0
+    ? ""
+    : cartIsEtb
+      ? `${cartTotal.toLocaleString("en-US")} ETB`
+      : `$${cartTotal.toFixed(2)}`;
 
   // ── Scroll lock ──
   const savedScrollY = useRef(0);
@@ -256,6 +293,7 @@ export default function Shop() {
     setSelectedProduct(product);
     setModalStep("info");
     setSubmitted(false);
+    setOrderRef(null);
     setForm(emptyForm);
     setFormError("");
   };
@@ -263,6 +301,7 @@ export default function Shop() {
     setSelectedProduct(null);
     setModalStep("info");
     setSubmitted(false);
+    setOrderRef(null);
     setForm(emptyForm);
     setFormError("");
   };
@@ -276,21 +315,34 @@ export default function Shop() {
     setCartSource("cart");
     setModalStep("order");
     setSubmitted(false);
+    setOrderRef(null);
     setForm(emptyForm);
     setFormError("");
   };
 
   // ── Order submission ──
-  const buildOrderItems = () => {
-    if (cartSource === "direct" && selectedProduct)
-      return `${selectedProduct.title} × 1 — ${selectedProduct.price}`;
-    return cart.map(i =>
-      `${i.title} × ${i.quantity} — $${(parseFloat(i.price.replace("$","")) * i.quantity).toFixed(2)}`
-    ).join("\n");
+  // Items for this order, normalized (direct buy = quantity 1)
+  const orderItemsList = (): Array<Product & { quantity: number }> =>
+    cartSource === "direct" && selectedProduct
+      ? [{ ...selectedProduct, quantity: 1 }]
+      : cart.map(i => ({ ...i }));
+
+  const buildOrderItems = () =>
+    orderItemsList().map(i => `${i.title} × ${i.quantity} — ${i.price}`).join("\n");
+
+  const totalLabel = () =>
+    cartSource === "direct" && selectedProduct
+      ? selectedProduct.price
+      : cartTotalLabel;
+
+  // Online payment is only possible when every item came from the live catalog (uuid-backed)
+  const allItemsPayable = () => {
+    const items = orderItemsList();
+    return items.length > 0 && items.every(i => !!i.uuid);
   };
 
   const handleSubmit = async () => {
-    const { name, email, phone, country, city } = form;
+    const { name, email, phone, country, city, notes } = form;
     if (!name || !email || !phone || !country || !city) {
       setFormError("Please fill in all required fields.");
       return;
@@ -298,16 +350,52 @@ export default function Shop() {
     setFormError("");
     setSubmitting(true);
 
-    const orderId = Math.floor(100000 + Math.random() * 900000);
-    const orderItems  = buildOrderItems();
-    const totalAmount = cartSource === "direct" && selectedProduct
-      ? selectedProduct.price
-      : `$${cartTotal.toFixed(2)}`;
+    const address = `${city}, ${country}`;
+    const items  = buildOrderItems();
+    const total  = totalLabel();
 
+    // 1. Try the Chapa online checkout (edge function creates the order)
+    if (allItemsPayable()) {
+      const res = await createCheckout({
+        name, email, phone, address,
+        note: notes || undefined,
+        items: orderItemsList().map(i => ({
+          product_id: i.uuid!,
+          quantity: i.quantity,
+        })),
+      });
+
+      if (res.ok) {
+        // Redirect the customer to the Chapa hosted checkout page.
+        // After payment Chapa sends them to /thank-you?tx_ref=...
+        if (cartSource === "cart") setCart([]);
+        window.location.href = res.checkout_url;
+        return;
+      }
+
+      // Chapa failed (invalid key / provider down / etc).
+      // The order may still have been created server-side — keep its ref.
+      if (res.tx_ref) {
+        setOrderRef(res.tx_ref);
+        setLastOrderId(res.order_number ?? null);
+        setSubmitted(true);
+        if (cartSource === "cart") setCart([]);
+        const waUrl = buildWhatsAppOrderUrl(whatsappNumber, {
+          orderId: res.tx_ref, name, email, phone,
+          location: `${city}, ${country}`, items, total, notes,
+        });
+        window.open(waUrl, "_blank");
+        setSubmitting(false);
+        return;
+      }
+      // No server order (network error etc) — fall through to the legacy WhatsApp flow below.
+    }
+
+    // 2. WhatsApp fallback — order saved to the legacy registry, then wa.me
     try {
-      if (!supabase) throw new Error("Supabase not configured — fill in .env.local");
+      const orderId = Math.floor(100000 + Math.random() * 900000);
+      if (!supabase) throw new Error("Supabase not configured");
 
-      // 1. Save order to Supabase (source of truth - using pre-generated unique ID)
       const { error: dbError } = await supabase.from("orders").insert([{
         id:               orderId,
         customer_name:    name,
@@ -315,24 +403,24 @@ export default function Shop() {
         customer_phone:   phone,
         customer_country: country,
         customer_city:    city,
-        order_items:      orderItems,
-        total_amount:     totalAmount,
-        notes:            form.notes || null,
+        order_items:      items,
+        total_amount:     total,
+        notes:            notes || null,
         status:           "pending",
         source:           cartSource,
       }]);
       if (dbError) throw dbError;
 
-      // 2. Save generated ID to state & set success
+      setOrderRef(`HY-${orderId}`);
       setLastOrderId(orderId);
       setSubmitted(true);
       if (cartSource === "cart") setCart([]);
 
-      // 3. Auto-open WhatsApp Web/App pre-filled with the order details
-      const whatsappText = `🌿 *HYSSOP HERBS - NEW ORDER* 🌿\n----------------------------------------\n*Order ID:* HY-${orderId}\n*Customer:* ${name}\n*Email:* ${email}\n*Phone:* ${phone}\n*Location:* ${city}, ${country}\n\n*Items Ordered:*\n${orderItems}\n\n*Total Amount:* ${totalAmount}\n*Notes:* ${form.notes || "None"}\n----------------------------------------\nPlease reply to confirm my order. Thank you!`;
-      
-      const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(whatsappText)}`;
-      window.open(whatsappUrl, "_blank");
+      const waUrl = buildWhatsAppOrderUrl(whatsappNumber, {
+        orderId: `HY-${orderId}`, name, email, phone,
+        location: `${city}, ${country}`, items, total, notes,
+      });
+      window.open(waUrl, "_blank");
 
     } catch (err) {
       console.error(err);
@@ -359,7 +447,7 @@ export default function Shop() {
           
           <div className="bg-green-500/10 border border-green-500/20 px-6 py-3 rounded-2xl">
             <span className="text-[10px] tracking-[0.2em] uppercase text-green-400 block mb-1">Your Order ID</span>
-            <span className="text-lg font-mono font-bold text-white tracking-widest">HY-{lastOrderId}</span>
+            <span className="text-lg font-mono font-bold text-white tracking-widest">{orderRef ?? (lastOrderId ? `HY-${lastOrderId}` : "—")}</span>
           </div>
 
           <p className="text-gray-400 text-xs leading-relaxed max-w-sm">
@@ -368,11 +456,16 @@ export default function Shop() {
           </p>
 
           <a 
-            href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-              `🌿 *HYSSOP HERBS - NEW ORDER* 🌿\n----------------------------------------\n*Order ID:* HY-${lastOrderId}\n*Customer:* ${form.name}\n*Email:* ${form.email}\n*Phone:* ${form.phone}\n*Location:* ${form.city}, ${form.country}\n\n*Items Ordered:*\n${buildOrderItems()}\n\n*Total Amount:* ${
-                cartSource === "direct" && selectedProduct ? selectedProduct.price : `$${cartTotal.toFixed(2)}`
-              }\n*Notes:* ${form.notes || "None"}\n----------------------------------------\nPlease reply to confirm payment and shipping details. Thank you!`
-            )}`}
+            href={buildWhatsAppOrderUrl(whatsappNumber, {
+              orderId: orderRef ?? (lastOrderId ? `HY-${lastOrderId}` : "—"),
+              name: form.name,
+              email: form.email,
+              phone: form.phone,
+              location: `${form.city}, ${form.country}`,
+              items: buildOrderItems(),
+              total: totalLabel(),
+              notes: form.notes,
+            })}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full mt-2"
@@ -398,11 +491,15 @@ export default function Shop() {
                 {cart.map(i => (
                   <div key={i.id} className="flex justify-between text-xs text-gray-400 py-0.5">
                     <span>{i.title} × {i.quantity}</span>
-                    <span>${(parseFloat(i.price.replace("$","")) * i.quantity).toFixed(2)}</span>
+                    <span>
+                      {typeof i.priceEtb === "number"
+                        ? `${(i.priceEtb * i.quantity).toLocaleString("en-US")} ETB`
+                        : `$${(parseFloat(i.price.replace(/[^0-9.]/g, "")) * i.quantity).toFixed(2)}`}
+                    </span>
                   </div>
                 ))}
                 <div className="flex justify-between text-xs text-green-400 font-bold border-t border-white/10 pt-2 mt-2">
-                  <span>Total</span><span>${cartTotal.toFixed(2)}</span>
+                  <span>Total</span><span>{cartTotalLabel}</span>
                 </div>
               </div>
             )}
@@ -611,7 +708,7 @@ export default function Shop() {
           <div className="px-6 py-5 border-t border-white/8">
             <div className="flex justify-between text-sm mb-4">
               <span className="text-gray-400">Total</span>
-              <span className="text-white font-bold">${cartTotal.toFixed(2)}</span>
+              <span className="text-white font-bold">{cartTotalLabel}</span>
             </div>
             <button onClick={openCartOrder}
               className="w-full py-4 rounded-2xl text-white font-black text-[11px] uppercase tracking-[0.2em] cursor-pointer transition-all"

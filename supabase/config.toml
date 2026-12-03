@@ -20,3 +20,25 @@ entrypoint = "./functions/verify-consultation-payment/index.ts"
 # Specifies static files to be bundled with the function. Supports glob patterns.
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/verify-consultation-payment/*.html" ]
+
+# ── Chapa payment flow (deployed 2026-12-03) ──
+
+[functions.create-checkout]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/create-checkout/index.ts"
+
+[functions.chapa-webhook]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/chapa-webhook/index.ts"
+
+[functions.payment-status]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/payment-status/index.ts"
+
+[functions.payment-checker]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/payment-checker/index.ts"
