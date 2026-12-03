@@ -646,7 +646,7 @@ export default function Shop() {
         <div className="absolute bottom-[-10%] left-[-10%] w-150 h-150 bg-[#C6FF1A]/3 blur-[130px] rounded-full" />
         <div className="absolute inset-0 opacity-[0.05]">
           {[5, 25, 45, 65, 85].map(t => [10, 50, 90].map(l => (
-            <img key={`${t}-${l}`} src="/images/hysspo-bg-preview.png" className="absolute w-48" aria-hidden="true"
+            <img key={`${t}-${l}`} src="/images/hysspo-bg-preview.webp" className="absolute w-48" aria-hidden="true"
               style={{ top: `${t}%`, left: `${l}%`, transform: "translate(-50%,-50%) rotate(-15deg)" }} alt="" />
           )))}
         </div>

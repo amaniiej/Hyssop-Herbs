@@ -30,7 +30,7 @@ export default function Reviews() {
         {logoGrid.map((pos, i) => (
           <img 
             key={i}
-            src="/images/hysspo-bg-preview.png" 
+            src="/images/hysspo-bg-preview.webp"
             className="absolute select-none"
             style={{ 
               top: pos.t, 

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -14,23 +13,6 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
 export default function Home() {
-
-useEffect(() => {
-  const elements = document.querySelectorAll(".fade-in");
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target); // stop watching once visible, saves memory
-      }
-    });
-  }, { threshold: 0.1 }); // only trigger when 10% of section is visible
-
-  elements.forEach((el) => observer.observe(el));
-
-  return () => observer.disconnect(); //cleanup
-}, []);
 
   return (
     <div className="bg-[#EEE4D0] text-[#0b1f1a]">
@@ -77,15 +59,15 @@ useEffect(() => {
         <Hero />
       </div>
       
-      <div id="quote" className="fade-in"><Quote /></div>
-      <div id="Services" className="fade-in"><Services /></div>
-      <div id="process" className="fade-in"><Process /></div>
-      <div id="products" className="fade-in"><Products /></div>
-      <div id="story" className="fade-in"><Story /></div>
-      <div id="reviews" className="fade-in"><Reviews /></div>
-      <div id="FAQ" className="fade-in"><FAQ /></div>
-      <div id="CTA" className="fade-in"><CTA /></div>
-      <div id="contact" className="fade-in"><Contact /></div>
+      <div id="quote"><Quote /></div>
+      <div id="Services"><Services /></div>
+      <div id="process"><Process /></div>
+      <div id="products"><Products /></div>
+      <div id="story"><Story /></div>
+      <div id="reviews"><Reviews /></div>
+      <div id="FAQ"><FAQ /></div>
+      <div id="CTA"><CTA /></div>
+      <div id="contact"><Contact /></div>
 
       <Footer />
     </div>

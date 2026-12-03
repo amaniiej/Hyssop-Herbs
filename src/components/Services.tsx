@@ -43,7 +43,7 @@ export default function Services() {
 
       {/* ─── HERO IMAGE BLOCK ─── */}
       <div className="relative w-full z-10">
-        <img src="/images/hyssop_shapes.png" className="w-full h-auto block" style={{ filter: "brightness(0.35) saturate(0.65) sepia(0.18)" }} alt="Hyssop shapes" />
+        <img src="/images/hyssop_shapes.webp" className="w-full h-auto block" loading="lazy" style={{ filter: "brightness(0.35) saturate(0.65) sepia(0.18)" }} alt="Hyssop shapes" />
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0" style={{ background: "rgba(11,31,26,0.35)", mixBlendMode: "multiply" }} />
           <div className="absolute top-0 left-0 right-0 h-1/4" style={{ background: "linear-gradient(to top, transparent, #0b1f1a)" }} />

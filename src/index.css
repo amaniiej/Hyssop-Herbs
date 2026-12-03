@@ -14,17 +14,3 @@ body {
   background-color: #EEE4D0;
   color: #0b1f1a;
 }
-
-/* Fade-in: fast and GPU-composited so it never drops frames */
-.fade-in {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
-  will-change: opacity, transform;
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-  will-change: auto;
-}
