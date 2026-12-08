@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { FaMicroscope, FaMagic, FaLeaf } from "react-icons/fa";
 
 // Deterministic pseudo-random generator (stable across renders)
@@ -5,59 +6,91 @@ function seededRandom(seed: number) {
   return ((seed * 9301 + 49297) % 233280) / 233280;
 }
 
-// Floating seeds component with deterministic positions
-function FloatingSeeds() {
-  return [...Array(8)].map((_, i) => (
-    <div key={i} className="absolute w-1 h-1 bg-amber-400/30 rounded-full animate-seed-float blur-[1px]" style={{ 
-      top: `${seededRandom(i * 2) * 100}%`, 
-      left: `${seededRandom(i * 3) * 100}%`, 
-      animationDelay: `${i * 1.5}s` 
-    }} />
-  ));
+// Floating seeds — only rendered when section is visible
+function FloatingSeeds({ active }: { active: boolean }) {
+  if (!active) return null;
+  return (
+    <>
+      {[...Array(8)].map((_, i) => (
+        <div
+          key={i}
+          className="absolute w-1 h-1 bg-amber-400/30 rounded-full animate-seed-float blur-[1px]"
+          style={{
+            top: `${seededRandom(i * 2) * 100}%`,
+            left: `${seededRandom(i * 3) * 100}%`,
+            animationDelay: `${i * 1.5}s`,
+          }}
+        />
+      ))}
+    </>
+  );
 }
 
 export default function Story() {
+  const sectionRef = useRef<HTMLElement>(null);
+  // Start false — animations only run when section is in view
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px" } // start slightly before it enters the viewport
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="story" className="relative py-20 px-6 overflow-hidden bg-[#112e20] shadow-[inset_0_0_100px_rgba(0,0,0,0.3)]">
-      
-      {/* --- THE ARTISTIC LAYERED BACKGROUND --- */}
+    <section
+      ref={sectionRef}
+      id="story"
+      className="relative py-20 px-6 overflow-hidden bg-[#112e20] shadow-[inset_0_0_100px_rgba(0,0,0,0.3)]"
+    >
+
+      {/* --- LAYERED BACKGROUND --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        
-        {/* 1. Warm Amber Glow on the Left (Illuminates the text) */}
+
+        {/* Warm amber glow — static */}
         <div className="absolute top-0 left-[-10%] w-[50%] h-full bg-linear-to-r from-amber-600/15 via-amber-500/5 to-transparent blur-[100px]" />
-        
-        {/* 2. RIGHT BACKGROUND IMAGE (Feathered Fade Effect into the Warm Green) */}
+
+        {/* Right background image */}
         <div className="absolute top-0 right-0 w-full md:w-[55%] h-full overflow-hidden">
-          <div 
+          <div
             className="absolute inset-0 bg-cover bg-center opacity-40 brightness-110 saturate-[0.8]"
             style={{ backgroundImage: "url('/images/journey-to-wellness.webp')" }}
           />
-          {/* Left edge fade - blends the image smoothly into the dark green text area */}
-          <div className="absolute inset-0 bg-gradient
-          -to-r from-[#112e20] via-[#112e20]/80 to-transparent" />
-          {/* Top and Bottom edge fade - removes sharp horizontal lines */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#112e20] via-[#112e20]/80 to-transparent" />
           <div className="absolute inset-0 bg-linear-to-b from-[#112e20] via-transparent to-[#112e20]" />
-          {/* Right edge fade - softens the extreme right side */}
           <div className="absolute inset-0 bg-linear-to-l from-[#112e20] via-transparent to-transparent opacity-50" />
         </div>
 
-        {/* 3. Deep Warm Emerald Pulse on the Right */}
-        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-150 h-150 bg-green-500/10 blur-[150px] rounded-full animate-pulse-slow" />
-        
-        {/* 4. Weaving Curly Spirit Lines (Warm Golden-Green) */}
+        {/* Animated green pulse — only runs when section is visible */}
+        <div
+          className="absolute top-1/2 right-0 -translate-y-1/2 w-150 h-150 bg-green-500/10 blur-[150px] rounded-full"
+          style={{ animation: inView ? "story-pulse 10s ease-in-out infinite" : "none" }}
+        />
+
+        {/* SVG spirit lines — only animates when visible */}
         <svg className="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1000 1000">
-          <path d="M-100,300 C150,150 350,650 500,300 S850,150 1100,300" stroke="rgba(251,191,36,0.2)" strokeWidth="1.5" fill="none" className="animate-draw-path" />
+          <path
+            d="M-100,300 C150,150 350,650 500,300 S850,150 1100,300"
+            stroke="rgba(251,191,36,0.2)"
+            strokeWidth="1.5"
+            fill="none"
+            style={{ animation: inView ? "draw-path 18s linear infinite" : "none" }}
+          />
         </svg>
 
-        {/* 5. Glowing Floating Seeds */}
-        <FloatingSeeds />
+        {/* Floating seeds — mounted only when visible, unmounted when off-screen */}
+        <FloatingSeeds active={inView} />
       </div>
 
       {/* --- CONTENT --- */}
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="lg:w-[60%] w-full text-left space-y-10">
-          
-          {/* Header & New Context Info */}
+
           <div className="space-y-4">
             <span className="text-amber-500 text-[10px] tracking-[0.8em] uppercase font-black block drop-shadow-md">The Philosophy</span>
             <h3 className="text-5xl md:text-7xl font-serif text-[#EEE4D0] leading-tight drop-shadow-lg">
@@ -69,16 +102,14 @@ export default function Story() {
             </p>
           </div>
 
-          {/* The Three Nodes */}
           <div className="space-y-8">
             {[
               { icon: <FaMicroscope />, title: "Science & Spirit", desc: "Evidence-based research meeting intentional high-vibrational energy." },
-              { icon: <FaMagic />, title: "Ancient Healing", desc: "Modern medicine returning to the powerful roots of ancestral wisdom." },
-              { icon: <FaLeaf />, title: "Sacred Remedy", desc: "A remembering for the body, the mind, and the eternal human spirit." }
+              { icon: <FaMagic />,      title: "Ancient Healing",  desc: "Modern medicine returning to the powerful roots of ancestral wisdom." },
+              { icon: <FaLeaf />,       title: "Sacred Remedy",    desc: "A remembering for the body, the mind, and the eternal human spirit." }
             ].map((item, idx) => (
               <div key={idx} className="group flex items-start gap-6 max-w-lg cursor-default">
                 <div className="w-14 h-14 shrink-0 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-xl text-amber-400 group-hover:text-amber-300 group-hover:border-amber-400/50 transition-all duration-700 backdrop-blur-md shadow-lg relative overflow-hidden">
-                  {/* Expanding golden-green background on hover */}
                   <div className="absolute inset-0 bg-linear-to-br from-amber-500/20 to-green-500/20 scale-0 group-hover:scale-100 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-full" />
                   <span className="relative z-10">{item.icon}</span>
                 </div>
@@ -90,7 +121,6 @@ export default function Story() {
             ))}
           </div>
 
-          {/* The Stats */}
           <div className="flex flex-row items-center gap-12 border-t border-white/10 pt-10">
             <div className="group relative">
               <div className="flex items-baseline drop-shadow-md">
@@ -99,7 +129,6 @@ export default function Story() {
               </div>
               <p className="text-[9px] tracking-[0.4em] uppercase text-green-400 font-bold mt-1">Herbal Purity</p>
             </div>
-
             <div className="group relative">
               <div className="flex items-baseline drop-shadow-md">
                 <span className="text-5xl md:text-6xl font-serif text-[#EEE4D0] tracking-tighter">100</span>
@@ -109,7 +138,6 @@ export default function Story() {
             </div>
           </div>
 
-          {/* Signature */}
           <div className="pt-6">
             <p className="text-white/20 font-serif italic text-[10px] tracking-[0.5em] uppercase">Crafted with Intention</p>
           </div>
@@ -119,18 +147,19 @@ export default function Story() {
 
       <style>{`
         @keyframes seed-float {
-          0%, 100% { transform: translate(0, 0); opacity: 0; }
-          50% { opacity: 0.8; }
+          0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+          50%  { opacity: 0.8; }
           100% { transform: translate(80px, -80px) rotate(45deg); opacity: 0; }
         }
         @keyframes draw-path {
-          0% { stroke-dashoffset: 1000; stroke-dasharray: 1000; }
+          0%   { stroke-dashoffset: 1000; stroke-dasharray: 1000; }
           100% { stroke-dashoffset: 0; stroke-dasharray: 1000; }
         }
+        @keyframes story-pulse {
+          0%, 100% { opacity: 0.1; }
+          50%       { opacity: 0.3; }
+        }
         .animate-seed-float { animation: seed-float linear infinite; }
-        .animate-draw-path { animation: draw-path 18s linear infinite; }
-        .animate-pulse-slow { animation: pulse 10s ease-in-out infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.3; } }
       `}</style>
     </section>
   );

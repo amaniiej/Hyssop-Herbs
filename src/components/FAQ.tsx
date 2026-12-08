@@ -59,17 +59,18 @@ export default function FAQ() {
         <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#EEE4D0] to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-[#EEE4D0] to-transparent" />
         
-        {/* Layered smooth glowing "shades" — static (animated pulse was lagging scroll) */}
-        <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full mix-blend-multiply" />
-        <div className="absolute bottom-[20%] right-1/4 w-100 h-100 bg-yellow-400/30 blur-[90px] rounded-full mix-blend-multiply" />
+        {/* Layered glowing shades — mix-blend-mode removed (was forcing extra compositing layer on top of blur) */}
+        <div className="absolute top-[20%] left-1/4 w-100 h-100 bg-green-400/35 blur-[90px] rounded-full" />
+        <div className="absolute bottom-[20%] right-1/4 w-100 h-100 bg-yellow-400/30 blur-[90px] rounded-full" />
       </div>
 
       {/* ── BACKGROUND WATERMARKS & TIMELINE LINES ── */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         
-        {/* THE "FAQS" BACKGROUND WATERMARK */}
+        {/* THE "FAQS" BACKGROUND WATERMARK — transition-all replaced with specific properties to avoid layout recalc */}
         <div 
-          className={`absolute right-[5%] top-1/2 -translate-y-1/2 flex flex-col items-center transition-all duration-1000 ease-in-out ${isAnyOpen ? "gap-y-20" : "gap-y-8"}`}
+          className={`absolute right-[5%] top-1/2 -translate-y-1/2 flex flex-col items-center ${isAnyOpen ? "gap-y-20" : "gap-y-8"}`}
+          style={{ transition: "gap 700ms ease-in-out" }}
         >
           {[
             { char: 'F', rot: '-rotate-12', delay: '0s' },

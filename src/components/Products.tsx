@@ -49,8 +49,8 @@ export default function Products() {
     { id: 4, title: "Women's Cleansing", category: "Medicinal Herbs", price: "$11.00", image: "/images/WOMENs CLEANSING.webp",     description: "A deeply restorative and gentle blend crafted specifically for women's holistic wellness. Formulated to support natural cleansing, hormonal balance, and inner vitality." },
   ];
 
-  // Repeat 4x so the loop is always seamless regardless of screen width
-  const scrollItems = [...products, ...products, ...products, ...products];
+  // 2× duplication is enough for a seamless loop (was 4×, halves composited layer count)
+  const scrollItems = [...products, ...products];
 
   const modal = selectedProduct ? createPortal(
     <div
@@ -114,7 +114,7 @@ export default function Products() {
 
           {/* ── MARQUEE ── */}
           <div className="relative flex overflow-hidden">
-            <div className="flex animate-products-marquee hover-parent py-6">
+            <div className="flex animate-products-marquee hover-parent py-6" style={{ willChange: "transform" }}>
               {scrollItems.map((product, idx) => (
                 <div
                   key={idx}
@@ -172,7 +172,7 @@ export default function Products() {
       <style>{`
         @keyframes products-marquee {
           0%   { transform: translateX(0); }
-          100% { transform: translateX(-25%); }
+          100% { transform: translateX(-50%); }
         }
         .animate-products-marquee {
           animation: products-marquee 28s linear infinite;

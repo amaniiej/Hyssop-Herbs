@@ -71,7 +71,16 @@ export default function Navbar() {
 
   // ── SCROLL DETECTION FOR NAVBAR BACKGROUND ──
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 40);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

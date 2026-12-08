@@ -75,11 +75,15 @@ export default function Process() {
           <img 
             key={i}
             src="/images/hysspo-bg-preview.webp"
+            loading="lazy"
+            decoding="async"
+            width="220"
+            height="220"
             className="absolute select-none"
             style={{ 
               top: pos.t, 
               left: pos.l, 
-              width: '220px', // Consistent sizing for alignment
+              width: '220px',
               transform: 'translate(50%, -50%) rotate(-15deg)' 
             }}
             alt="" 
@@ -98,8 +102,9 @@ export default function Process() {
           <div className="absolute inset-y-[10%] w-full bg-green-400/10 blur-[120px] rounded-[100%]" />
         </div>
 
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-green-500/10 blur-[120px] rounded-full" style={{ animation: "gentle-fade 6s ease-in-out infinite" }} />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/5 blur-[120px] rounded-full" style={{ animation: "gentle-fade 6s ease-in-out infinite", animationDelay: "3s" }} />
+        {/* Static glow divs — animation removed (animated blur-[120px] was high GPU cost) */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-green-500/10 blur-[120px] rounded-full" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/5 blur-[120px] rounded-full" />
         
         <svg className="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1000 1000">
           {/* Changed strokes to green since white is invisible on this background */}
@@ -164,6 +169,8 @@ export default function Process() {
           <div className="relative rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
             <img
               src="/images/flower-bgd.webp"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover opacity-30"
               alt=""
             />
@@ -186,9 +193,7 @@ export default function Process() {
 
       </div>
 
-      <style>{`
-        @keyframes gentle-fade { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
-      `}</style>
+      {/* gentle-fade keyframe removed — glow divs are now static */}
     </section>
   );
 }

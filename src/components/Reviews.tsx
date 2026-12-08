@@ -10,9 +10,9 @@ export default function Reviews() {
     { name: "Customer", herb: "Liver Support", text: "I had gallstones and couldn't get comfortable in any way for a long time. After I tried your herbs I felt real relief in one month. Thank you, Addis!" },
     { name: "Customer", herb: "Women's Wellness", text: "My hot flashes kept coming and going, and they were painful. Within a week I felt relief, and within two weeks I had total relief. You worked magic for me, Addis!" },
     { name: "Customer", herb: "Gut Health", text: "For a long time, people asked when my baby was due — but I wasn't pregnant, just painfully bloated. Nothing helped until the herb I got from you. Now I finally feel like myself." }
-  ]
+  ];
 
-  // Logic for the Aligned Grid of 15 Logos
+  // Watermark grid positions
   const logoGrid = [
     { t: '5%', l: '10%' }, { t: '5%', l: '50%' }, { t: '5%', l: '90%' },
     { t: '25%', l: '30%' }, { t: '45%', l: '90%' },
@@ -20,37 +20,39 @@ export default function Reviews() {
     { t: '15%', l: '90%' }, { t: '75%', l: '5%' }
   ];
 
+  // 2× duplication is enough for a seamless loop (was 2× before, keep it)
   const scrollItems = [...testimonials, ...testimonials];
 
   return (
     <section id="reviews" className="relative py-24 bg-[#EEE4D0] overflow-hidden">
-      
-      {/* ── 15 LOGO WATERMARKS (ALIGNED FLOW) ── */}
+
+      {/* Watermarks — lazy loaded, purely decorative */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-[0.25]">
         {logoGrid.map((pos, i) => (
-          <img 
+          <img
             key={i}
             src="/images/hysspo-bg-preview.webp"
+            loading="lazy"
+            decoding="async"
+            width="150"
+            height="150"
             className="absolute select-none"
-            style={{ 
-              top: pos.t, 
-              left: pos.l, 
+            style={{
+              top: pos.t,
+              left: pos.l,
               width: '150px',
-              transform: 'translate(60%, -40%) rotate(-15deg)' 
+              transform: 'translate(60%, -40%) rotate(-15deg)'
             }}
-            alt="" 
+            alt=""
           />
         ))}
       </div>
 
-      {/* ── GREEN-YELLOWY SMOOTH BACKDROP (Starts 15% from top, stops 15% from bottom) ── */}
-      <div 
+      {/* Green-yellow backdrop band */}
+      <div
         className="absolute top-[15%] bottom-[15%] left-0 right-0 z-0 pointer-events-none overflow-hidden"
-        style={{
-          background: "linear-gradient(135deg, #dbe8cb 0%, #f1f4d8 50%, #d4e4cd 100%)", // Rich, smooth green-yellowy-green mix
-        }}
+        style={{ background: "linear-gradient(135deg, #dbe8cb 0%, #f1f4d8 50%, #d4e4cd 100%)" }}
       >
-        {/* Soft edge fades so there are no sharp cuts at the 15% boundaries */}
         <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-[#EEE4D0] to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#EEE4D0] to-transparent" />
       </div>
@@ -68,9 +70,9 @@ export default function Reviews() {
           </h3>
         </div>
 
-        {/* --- MARQUEE WITH YOUR ORIGINAL CARDS --- */}
+        {/* Marquee */}
         <div className="cards-container relative flex overflow-hidden">
-          <div className="flex animate-marquee py-12 px-4 hover-parent">
+          <div className="flex animate-marquee py-12 px-4 hover-parent" style={{ willChange: "transform" }}>
             {scrollItems.map((review, idx) => (
               <div key={idx} className="card relative shrink-0 mx-6">
                 <div className="card-content flex flex-col justify-between p-8">
@@ -82,7 +84,6 @@ export default function Reviews() {
                       "{review.text}"
                     </p>
                   </div>
-                  
                   <div className="mt-6 flex items-center gap-3">
                     <div>
                       <p className="second-text text-[#0b1f1a]/70 uppercase tracking-widest text-[9px] font-black">{review.herb}</p>
@@ -93,75 +94,39 @@ export default function Reviews() {
             ))}
           </div>
 
-          {/* Gradient Fades for Smoothness */}
-          <div className="absolute top-0 left-0 w-40 h-full bg-linear-to-r from-[#EEE4D0] to-transparent z-20" />
-          <div className="absolute top-0 right-0 w-40 h-full bg-linear-to-l from-[#EEE4D0] to-transparent z-20" />
+          {/* Edge fades */}
+          <div className="absolute top-0 left-0 w-40 h-full bg-linear-to-r from-[#EEE4D0] to-transparent z-20 pointer-events-none" />
+          <div className="absolute top-0 right-0 w-40 h-full bg-linear-to-l from-[#EEE4D0] to-transparent z-20 pointer-events-none" />
         </div>
       </div>
 
       <style>{`
-        /* --- YOUR ORIGINAL UNTOUCHED UIVERSE STYLE --- */
+        /* Card: removed backdrop-filter blur and pseudo-element blurs — big GPU win */
         .card {
           width: 380px;
           height: 240px;
-          background-color: rgba(255, 255, 255, 0.02);
+          background-color: rgba(255, 255, 255, 0.55);
           border: 1px solid rgba(34, 197, 94, 0.15);
           border-radius: 24px;
-          backdrop-filter: blur(30px);
-          transition: 400ms;
+          transition: transform 300ms ease, border-color 300ms ease, background-color 300ms ease;
           cursor: pointer;
         }
 
-        .card::before {
-          content: "";
-          position: absolute;
-          border-radius: 50%;
-          width: 8rem;
-          height: 8rem;
-          top: -10%;
-          left: -10%;
-          background-color: rgba(34, 197, 94, 0.1);
-          filter: blur(40px);
-          z-index: -1;
-          transition: 500ms;
-        }
-
-        .card::after {
-          content: "";
-          position: absolute;
-          border-radius: 50%;
-          width: 6rem;
-          height: 6rem;
-          bottom: -5%;
-          right: -5%;
-          background-color: rgba(245, 158, 11, 0.08);
-          filter: blur(40px);
-          z-index: -1;
-          transition: 500ms;
-        }
-
-        /* Hover Effect for individual card */
         .card:hover {
           transform: scale(1.05);
           border-color: rgba(34, 197, 94, 0.4);
-          background-color: rgba(255, 255, 255, 0.05);
-        }
-        
-        .card:hover::before {
-          background-color: rgba(34, 197, 94, 0.2);
-          transform: scale(1.2);
+          background-color: rgba(255, 255, 255, 0.75);
         }
 
-        /* The "Dope" Sibling Blur Logic */
+        /* Sibling dim on hover — no blur, just opacity+scale (GPU-cheap) */
         .hover-parent:hover .card:not(:hover) {
-          filter: blur(6px);
-          transform: scale(0.92);
-          opacity: 0.5;
+          transform: scale(0.96);
+          opacity: 0.55;
+          transition: transform 300ms ease, opacity 300ms ease;
         }
 
-        /* --- SMOOTH MARQUEE --- */
         @keyframes marquee {
-          0% { transform: translateX(0); }
+          0%   { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
         .animate-marquee {
