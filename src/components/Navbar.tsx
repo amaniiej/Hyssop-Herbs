@@ -111,11 +111,11 @@ export default function Navbar() {
   return (
     <>
       {/* ── DESKTOP NAVBAR ── */}
-      <div className="fixed top-0 left-0 right-0 z-[5000] hidden md:block">
-        <div className="max-w-[1400px] mx-auto px-6 pt-4">
+      <div className="fixed top-0 left-0 right-0 z-5000 hidden md:block">
+        <div className="max-w-350 mx-auto px-6 pt-4">
           <div className={`flex items-center justify-between px-8 py-4 transition-all duration-300 ${
             isScrolled
-              ? "bg-[#0b1f1a]/70 backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-full"
+              ? "bg-[#0b1f1a]/70 backdrop-blur-xl border border-white/8 shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-full"
               : ""
           }`}>
 
@@ -190,10 +190,10 @@ export default function Navbar() {
       </div>
 
       {/* ── MOBILE NAVBAR ── */}
-      <div className="fixed top-0 left-0 right-0 z-[5000] md:hidden px-4 pt-3">
+      <div className="fixed top-0 left-0 right-0 z-5000 md:hidden px-4 pt-3">
         <div className={`flex items-center justify-between px-5 py-3 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0b1f1a]/70 backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-full"
+            ? "bg-[#0b1f1a]/70 backdrop-blur-xl border border-white/8 shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-full"
             : ""
         }`}>
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => handleNav("home", true)}>
@@ -210,7 +210,7 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setMenuOpen(o => !o)}
-            className="relative w-9 h-9 flex flex-col items-center justify-center gap-[5px] cursor-pointer z-[6000]"
+            className="relative w-9 h-9 flex flex-col items-center justify-center gap-1.25 cursor-pointer z-6000"
             aria-label="Toggle menu"
           >
             <span className={`block h-[1.5px] bg-white rounded-full transition-all duration-300 origin-center ${menuOpen ? "w-5 rotate-45 translate-y-[6.5px]" : "w-5"}`} />
@@ -223,14 +223,14 @@ export default function Navbar() {
 
       {/* ── MOBILE OVERLAY ── */}
       <div
-        className={`fixed inset-0 z-[4990] bg-black/60 backdrop-blur-sm transition-opacity duration-500 md:hidden
+        className={`fixed inset-0 z-4990 bg-black/60 backdrop-blur-sm transition-opacity duration-500 md:hidden
           ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
         onClick={() => setMenuOpen(false)}
       />
 
       {/* ── MOBILE DRAWER ── */}
       <div
-        className="fixed top-0 right-0 bottom-0 z-[4995] w-[85vw] max-w-[340px] flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:hidden"
+        className="fixed top-0 right-0 bottom-0 z-4995 w-[85vw] max-w-85 flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:hidden"
         style={{
           transform:      menuOpen ? "translateX(0)" : "translateX(100%)",
           background:     "rgba(6,20,17,0.98)",
@@ -239,7 +239,7 @@ export default function Navbar() {
           boxShadow:      "-20px 0 60px rgba(0,0,0,0.5)",
         }}
       >
-        <div className="px-7 pt-24 pb-6 border-b border-white/[0.06] flex items-center justify-between">
+        <div className="px-7 pt-24 pb-6 border-b border-white/6 flex items-center justify-between">
           <p className="text-[10px] text-green-400/60 uppercase tracking-[0.5em] font-black">{t.navigate}</p>
           <button onClick={toggleLanguage} className="px-4 py-1.5 rounded-full border border-white/10 text-[11px] font-black uppercase text-amber-500 bg-white/5 active:scale-95 transition-all">
             {t.langToggle}
@@ -274,7 +274,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="px-8 py-8 border-t border-white/[0.06] flex flex-col gap-5">
+        <div className="px-8 py-8 border-t border-white/6 flex flex-col gap-5">
           <button
             onClick={() => handleNav("shop", true)}
             className="w-full py-4 bg-[#C6FF1A] text-[#0b1f1a] font-black uppercase tracking-[0.25em] text-[10px] rounded-full cursor-pointer active:scale-95 transition-all shadow-[0_0_20px_rgba(198,255,26,0.2)]"

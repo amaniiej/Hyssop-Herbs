@@ -61,7 +61,7 @@ export default function Story() {
             className="absolute inset-0 bg-cover bg-center opacity-40 brightness-110 saturate-[0.8]"
             style={{ backgroundImage: "url('/images/journey-to-wellness.webp')" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#112e20] via-[#112e20]/80 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-[#112e20] via-[#112e20]/80 to-transparent" />
           <div className="absolute inset-0 bg-linear-to-b from-[#112e20] via-transparent to-[#112e20]" />
           <div className="absolute inset-0 bg-linear-to-l from-[#112e20] via-transparent to-transparent opacity-50" />
         </div>

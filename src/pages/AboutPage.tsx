@@ -19,7 +19,7 @@ export default function AboutPage() {
   const journey = [
     { num: "01", title: "Ethiopia: Administration & Marketing", desc: "Started her career as an administrator at Modern Society International Company. Graduated in Marketing Management." },
     { num: "02", title: "Ethiopian Airlines", desc: "Worked four years as a flight attendant — discipline, global exposure, and service." },
-    { num: "03", title: "United States: A Change of Direction", desc: "After moving to the USA with her family, she pursued Dental Hygiene studies. Her son's health journey changed everything." },
+    { num: "03", title: "United States: A Change of Direction", desc: "After moving to the USA with her family, her son's health journey, together with her own health experiences, inspired her to turn toward herbal medicine, nutrition, and natural wellness." },
     { num: "04", title: "A Personal Turning Point", desc: "Her son's health experiences showed her the role nutrition and holistic approaches play in well-being, inspiring her shift to herbal medicine." },
     { num: "05", title: "Today", desc: "A Certified Herbalist and Nutritional Coach with 7 years of practice in the USA and Ethiopia. Now studying Integrative Medicine." },
   ];

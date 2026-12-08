@@ -29,23 +29,23 @@ export default function Hero() {
         />
 
         {/* Left edge blends into green */}
-        <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#0b1f1a] to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-2/5 bg-linear-to-r from-[#0b1f1a] to-transparent" />
 
         {/* Right edge blends into green */}
-        <div className="absolute inset-y-0 right-0 w-2/5 bg-gradient-to-l from-[#0b1f1a] to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-2/5 bg-linear-to-l from-[#0b1f1a] to-transparent" />
 
         {/* Top edge */}
-        <div className="absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-[#0b1f1a] to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-36 bg-linear-to-b from-[#0b1f1a] to-transparent" />
 
         {/* Bottom edge into next section */}
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#0b1f1a] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-linear-to-t from-[#0b1f1a] to-transparent" />
 
         {/* Dark veil for text readability */}
         <div className="absolute inset-0 bg-[#0b1f1a]/35" />
       </div>
 
       {/* ── CONTENT — bottom-left anchored ── */}
-      <div className="relative z-10 flex flex-col justify-end min-h-screen pb-20 px-8 md:px-16 max-w-[1400px] mx-auto">
+      <div className="relative z-10 flex flex-col justify-end min-h-screen pb-20 px-8 md:px-16 max-w-350 mx-auto">
         <div className="max-w-xl">
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] text-white mb-5">
