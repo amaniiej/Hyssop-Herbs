@@ -60,8 +60,8 @@ export default function ContactPage() {
       />
       <Navbar />
 
-      {/* Static ambient glows — same as About page */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
+      {/* Static ambient glows — absolute so they don't repaint on scroll */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-5%] w-150 h-150 bg-[#EEE4D0]/5 blur-[150px] rounded-full" />
         <div className="absolute bottom-[-10%] right-[-5%] w-125 h-125 bg-[#C6FF1A]/3 blur-[130px] rounded-full" />
       </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -6,6 +6,19 @@ import { FaPlay, FaTimes, FaLeaf } from "react-icons/fa";
 
 export default function AboutPage() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const galleryRef = useRef<HTMLElement>(null);
+  const [galleryInView, setGalleryInView] = useState(false);
+
+  useEffect(() => {
+    const el = galleryRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setGalleryInView(entry.isIntersecting),
+      { rootMargin: "100px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const videos = [
     { id: "rU7OvA_9w2o", title: "Healing Herbs" },
@@ -185,14 +198,14 @@ export default function AboutPage() {
         </section>
 
         {/* ── SECTION 5: VIDEO GALLERY ── */}
-        <section className="border-t border-[#EEE4D0]/8 pt-20 overflow-hidden">
+        <section ref={galleryRef} className="border-t border-[#EEE4D0]/8 pt-20 overflow-hidden">
           <div className="mb-10">
             <span className="text-[10px] tracking-[0.5em] uppercase text-[#EEE4D0]/30 font-black block mb-4">Tutorials & Wisdom</span>
             <h2 className="text-3xl font-serif italic text-[#EEE4D0]">The Botanical Gallery</h2>
           </div>
 
           <div className="relative flex overflow-hidden">
-            <div className="flex animate-marquee-slow gap-5 py-3">
+            <div className="flex animate-marquee-slow gap-5 py-3" style={{ willChange: "transform", animationPlayState: galleryInView ? "running" : "paused" }}>
               {scrollVideos.map((vid, idx) => (
                 <div
                   key={idx}

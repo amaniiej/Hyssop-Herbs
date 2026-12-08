@@ -85,7 +85,7 @@ export default function Footer() {
               </div>
               <div className="pt-1 flex flex-wrap gap-2">
                 <a href="/shop">
-                  <button className="px-4 py-1.5 border border-white/10 rounded-full text-[9px] uppercase tracking-widest text-gray-300 hover:bg-white hover:text-[#061411] hover:border-white transition-all cursor-pointer">
+                  <button className="px-5 py-2 bg-[#C6FF1A] text-[#061411] font-bold text-[9px] uppercase tracking-widest rounded-full hover:bg-[#d4ff4d] active:scale-95 transition-all cursor-pointer shadow-[0_0_15px_rgba(198,255,26,0.35)]">
                     Shop All Herbs
                   </button>
                 </a>

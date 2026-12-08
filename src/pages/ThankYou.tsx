@@ -38,19 +38,28 @@ export default function ThankYou() {
     })();
   }, []);
 
-  // Poll payment-status every 2s for up to 15 minutes
+  // Poll payment-status every 2s for up to 15 minutes.
+  // Pauses when the tab is hidden to save battery/data on mobile.
   useEffect(() => {
     if (!txRef) return;
     let attempts = 0;
     const maxAttempts = 450; // 2s × 450 = 15 min
+    let paused = false;
+
+    const onVisibility = () => { paused = document.hidden; };
+    document.addEventListener("visibilitychange", onVisibility);
 
     const poll = async () => {
+      if (paused) {
+        timerRef.current = window.setTimeout(poll, 2000);
+        return;
+      }
       const s = await fetchPaymentStatus(txRef);
       if (s) {
         setStatus(s);
-        if (s.paid)              { setView("paid");     return; }
-        if (s.payment_status === "expired") { setView("expired"); return; }
-        if (s.payment_status === "failed")  { setView("failed");  return; }
+        if (s.paid)                                 { setView("paid");    return; }
+        if (s.payment_status === "expired")         { setView("expired"); return; }
+        if (s.payment_status === "failed")          { setView("failed");  return; }
       }
       attempts += 1;
       if (attempts >= maxAttempts) { setView("gaveup"); return; }
@@ -58,7 +67,10 @@ export default function ThankYou() {
     };
     poll();
 
-    return () => { if (timerRef.current) window.clearTimeout(timerRef.current); };
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [txRef]);
 
   const amountLabel = status ? `${status.amount.toLocaleString("en-US")} ${status.currency}` : "";
@@ -88,7 +100,7 @@ export default function ThankYou() {
 
           {view === "checking" && (
             <div className="flex flex-col items-center gap-6">
-              <FaHourglassHalf className="text-5xl text-amber-400 animate-pulse" />
+              <FaHourglassHalf className="text-5xl text-amber-400 thankyou-breathe" />
               <h1 className="text-3xl md:text-4xl font-serif text-white">Confirming your payment…</h1>
               <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
                 {txRef ? (
@@ -97,7 +109,7 @@ export default function ThankYou() {
                 ) : "Loading your order…"}
               </p>
               <div className="w-48 h-1 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full w-1/3 bg-[#C6FF1A] rounded-full animate-pulse" />
+                <div className="h-full w-1/3 bg-[#C6FF1A] rounded-full thankyou-slide" />
               </div>
             </div>
           )}
@@ -149,6 +161,19 @@ export default function ThankYou() {
       </main>
 
       <Footer />
+
+      <style>{`
+        @keyframes thankyou-breathe {
+          0%, 100% { opacity: 0.6; }
+          50%       { opacity: 1; }
+        }
+        @keyframes thankyou-slide {
+          0%   { transform: translateX(-100%); }
+          100% { transform: translateX(400%); }
+        }
+        .thankyou-breathe { animation: thankyou-breathe 3s ease-in-out infinite; }
+        .thankyou-slide   { animation: thankyou-slide 1.8s ease-in-out infinite; }
+      `}</style>
     </div>
   );
 }
