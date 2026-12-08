@@ -22,7 +22,7 @@ export default function ThankYou() {
 
   const [view, setView]       = useState<View>(txRef ? "checking" : "notfound");
   const [status, setStatus]   = useState<PaymentStatus | null>(null);
-  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "251952161260");
+  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "12147567361");
   const timerRef = useRef<number | null>(null);
 
   // WhatsApp number from settings (same pattern as the rest of the site)

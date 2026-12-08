@@ -29,7 +29,7 @@ export default function Home() {
           "logo": "https://hyssopherbs.com/logo.png",
           "image": "https://hyssopherbs.com/images/hero-img.webp",
           "priceRange": "$",
-          "telephone": "+251952161260",
+          "telephone": "+12147567361",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Bole, Kekere building 1st floor room 1-012/5",

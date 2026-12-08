@@ -12,7 +12,7 @@ export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "251952161260");
+  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "12147567361");
   const sectionRef = useRef<HTMLElement>(null);
   const fetched = useRef(false);
 
@@ -71,7 +71,7 @@ export default function Contact() {
               </div>
               <div className="overflow-hidden">
                 <p className="text-[9px] uppercase tracking-widest text-gray-500 font-bold">Email</p>
-                <p className="text-white text-sm truncate">Hyssopherbswelness@gmail.com</p>
+                <p className="text-white text-sm truncate">hello@hyssopherbs.com</p>
               </div>
             </div>
 
@@ -91,7 +91,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-[9px] uppercase tracking-widest text-gray-500 font-bold">Instagram</p>
-                <p className="text-white text-sm">@hyssop_wellness</p>
+                <p className="text-white text-sm">@hyssop_herbs_and_wellness</p>
               </div>
             </div>
             

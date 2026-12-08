@@ -79,8 +79,8 @@ export default function Footer() {
             <div className="space-y-2">
               <div className="flex items-center gap-3">
                 <FaEnvelope className="text-green-400 text-xs shrink-0" />
-                <a href="mailto:Hyssopherbswelness@gmail.com" className="text-gray-300 text-sm font-light hover:text-amber-400 transition-colors truncate block max-w-full">
-                  Hyssopherbswelness@gmail.com
+                <a href="mailto:hello@hyssopherbs.com" className="text-gray-300 text-sm font-light hover:text-amber-400 transition-colors truncate block max-w-full">
+                  hello@hyssopherbs.com
                 </a>
               </div>
               <div className="pt-1 flex flex-wrap gap-2">

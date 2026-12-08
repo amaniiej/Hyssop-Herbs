@@ -15,7 +15,7 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "251952161260");
+  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "12147567361");
 
   useEffect(() => {
     async function loadWhatsappNumber() {
@@ -109,12 +109,12 @@ export default function ContactPage() {
 
             {/* Email Contact */}
             <div className="-mt-5">
-              <a href="mailto:Hyssopherbswelness@gmail.com" className="group flex items-center gap-4 hover:translate-x-2 transition-transform">
+              <a href="mailto:hello@hyssopherbs.com" className="group flex items-center gap-4 hover:translate-x-2 transition-transform">
                 <div className="w-10 h-10 rounded-full border border-[#EEE4D0]/10 flex items-center justify-center bg-[#EEE4D0]/5 group-hover:bg-[#C6FF1A] group-hover:border-[#C6FF1A] transition-all">
                   <FaEnvelope className="text-xs text-[#EEE4D0]/50 group-hover:text-[#1B4433]" />
                 </div>
                 <span className="text-sm font-bold tracking-tight text-[#EEE4D0]/55 group-hover:text-[#EEE4D0] border-b border-[#EEE4D0]/10 pb-1 break-all">
-                  Hyssopherbswelness@gmail.com
+                  hello@hyssopherbs.com
                 </span>
               </a>
             </div>

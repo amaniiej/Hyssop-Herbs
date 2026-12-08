@@ -60,7 +60,7 @@ export default function Shop() {
   const [products, setProducts] = useState<Product[]>([]);
   const [lastOrderId, setLastOrderId] = useState<number | null>(null);
   const [orderRef, setOrderRef] = useState<string | null>(null);   // real tx_ref (HY-N) when the server order was created
-  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "251952161260");
+  const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "12147567361");
 
   useEffect(() => {
     async function loadWhatsappNumber() {
