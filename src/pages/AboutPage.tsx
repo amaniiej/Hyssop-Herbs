@@ -200,7 +200,7 @@ export default function AboutPage() {
                   className="inline-block w-64 shrink-0 cursor-pointer relative overflow-hidden rounded-2xl border border-[#EEE4D0]/10 hover:border-[#C6FF1A]/40 transition-all duration-500"
                 >
                   <img
-                    src={`https://i.ytimg.com/vi/${vid.id}/hqdefault.webp`}
+                    src={`https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`}
                     className="w-full aspect-video object-cover opacity-70 hover:opacity-100 transition-opacity"
                     alt={vid.title}
                     loading="lazy"
