@@ -55,7 +55,7 @@ export default function Hero() {
 
           <p className="text-white/65 text-base md:text-lg leading-relaxed mb-8 max-w-md">
             የሰውነትዎን ተፈጥሯዊ ሚዛን ለመመለስ በጥንቃቄ የተዘጋጁትን
-            በእጅ የተሰሩ ኦርጋኒክ መድኃኒቶቻችንን ያግኙ።
+            በእጅ የተሰሩ ኦርጋኒክ መፍትሄዎችን ያግኙ።
           </p>
 
           <div className="flex flex-wrap gap-4 items-center">

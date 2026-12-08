@@ -733,7 +733,7 @@ export default function Shop() {
       <SEO
         title="Buy Organic Ethiopian Herbs Online | Hyssop Herbs & Wellness"
         description="Shop our full catalog of 100% organic Ethiopian herbal products. Remedies for liver cleansing, blood sugar, fertility, gut health, hormonal balance and more. Shipped to USA and Canada."
-        url="https://hyssopherb.com/shop"
+        url="https://hyssopherbs.com/shop"
       />
       <Navbar />
 

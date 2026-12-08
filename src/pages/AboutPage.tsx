@@ -43,7 +43,7 @@ export default function AboutPage() {
       <SEO
         title="Our Story & Herbalist | Hyssop Herbs & Wellness"
         description="Meet Addis Limenih, Certified Herbalist and founder of Hyssop Herbs & Wellness. 7 years of practice in the USA and Ethiopia, dedicated to holistic wellness education."
-        url="https://hyssopherb.com/about"
+        url="https://hyssopherbs.com/about"
       />
 
       <Navbar />

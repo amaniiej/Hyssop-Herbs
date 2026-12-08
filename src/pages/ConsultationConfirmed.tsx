@@ -109,7 +109,7 @@ export default function ConsultationConfirmed() {
       <SEO
         title="Consultation Confirmed | Hyssop Herbs & Wellness"
         description="Schedule your herbal consultation session."
-        url="https://hyssopherb.com/consultation-confirmed"
+        url="https://hyssopherbs.com/consultation-confirmed"
         noindex={true}
       />
       <Navbar />

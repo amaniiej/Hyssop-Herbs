@@ -19,15 +19,15 @@ export default function Home() {
       <SEO
         title="Hyssop Herbs & Wellness | Organic Ethiopian Herbal Remedies"
         description="Shop 100% organic Ethiopian herbal remedies for liver health, blood sugar, hormonal balance, fertility, gut health, and more. Trusted by the Ethiopian diaspora in the USA and Canada."
-        url="https://hyssopherb.com"
+        url="https://hyssopherbs.com"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "Hyssop Herbs & Wellness",
           "description": "Organic Ethiopian herbal remedies for liver health, blood sugar, hormonal balance, fertility support, gut health, and holistic wellness. Serving the Ethiopian diaspora in the USA and Canada.",
-          "url": "https://hyssopherb.com",
-          "logo": "https://hyssopherb.com/logo.png",
-          "image": "https://hyssopherb.com/images/hero-img.webp",
+          "url": "https://hyssopherbs.com",
+          "logo": "https://hyssopherbs.com/logo.png",
+          "image": "https://hyssopherbs.com/images/hero-img.webp",
           "priceRange": "$",
           "telephone": "+251952161260",
           "address": {

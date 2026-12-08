@@ -79,7 +79,7 @@ export default function ThankYou() {
       <SEO
         title="Order Confirmation | Hyssop Herbs & Wellness"
         description="Your Hyssop Herbs order confirmation."
-        url="https://hyssopherb.com/thank-you"
+        url="https://hyssopherbs.com/thank-you"
       />
       <Navbar />
 

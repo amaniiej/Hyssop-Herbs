@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /consultation-confirmed
 
-Sitemap: https://hyssopherb.com/sitemap.xml
+Sitemap: https://hyssopherbs.com/sitemap.xml

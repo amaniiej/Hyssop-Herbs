@@ -4,7 +4,7 @@
 // Environment (Supabase Edge Function secrets / injected):
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  (injected)
 //   CHAPA_SECRET_KEY, CHAPA_MODE
-//   SITE_URL (optional, fallback https://hyssopherb.com)
+//   SITE_URL (optional, fallback https://hyssopherbs.com)
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
@@ -13,7 +13,7 @@ const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const CHAPA_KEY = Deno.env.get("CHAPA_SECRET_KEY") ?? "";
 const CHAPA_MODE = (Deno.env.get("CHAPA_MODE") ?? "test").toLowerCase();
 const CHAPA_BASE = "https://api.chapa.co/v1";
-const SITE_URL = Deno.env.get("SITE_URL") ?? "https://hyssopherb.com";
+const SITE_URL = Deno.env.get("SITE_URL") ?? "https://hyssopherbs.com";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",

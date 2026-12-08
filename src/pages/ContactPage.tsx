@@ -56,7 +56,7 @@ export default function ContactPage() {
       <SEO
         title="Book a Consultation | Hyssop Herbs & Wellness"
         description="Book a $25 expert herbal consultation with Hyssop Herbs & Wellness. Get personalized guidance on liver health, hormonal balance, fertility, gut health, and more from a certified Ethiopian herbalist."
-        url="https://hyssopherb.com/contact"
+        url="https://hyssopherbs.com/contact"
       />
       <Navbar />
 
