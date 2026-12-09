@@ -27,6 +27,7 @@ interface Product {
   id: number;
   uuid?: string;      // hyssop_products id — present when loaded from the live catalog
   title: string;
+  amharic?: string;   // Amharic name — shown under the English title in the modal
   category?: string;  // optional — your JSON may not have it
   price: string;      // display price (ETB when uuid is present, e.g. "1,980 ETB")
   priceEtb?: number;  // numeric ETB — used for the cart total / Chapa
@@ -92,6 +93,7 @@ export default function Shop() {
             id: i + 1,
             uuid: p.uuid,
             title: p.title,
+            amharic: p.amharic,
             description: p.description,
             image: p.image,
             category: p.category,
@@ -585,7 +587,10 @@ export default function Shop() {
                 <span className="text-green-400 text-[10px] tracking-[0.5em] uppercase mb-2 block font-black">
                   {selectedProduct.category ?? "Medicinal Herbs"}
                 </span>
-                <h2 className="text-3xl md:text-4xl font-serif mb-2 text-white leading-tight">{selectedProduct.title}</h2>
+                <h2 className="text-3xl md:text-4xl font-serif mb-1 text-white leading-tight">{selectedProduct.title}</h2>
+                {selectedProduct.amharic && (
+                  <p className="text-green-300/80 text-lg font-semibold tracking-wide mb-2">{selectedProduct.amharic}</p>
+                )}
                 <p className="text-xl font-bold text-white/80 mb-5">{selectedProduct.price}</p>
                 <div className="h-px w-10 bg-green-500/30 mb-6" />
                 {/* Structured description: first line = intro, "Scientific name:" = tag, • = benefit bullets */}
@@ -596,7 +601,7 @@ export default function Shop() {
                   const bullets = lines.slice(1).filter(l => l.startsWith("•"));
                   return (
                     <div className="space-y-5">
-                      <p className="text-gray-200/90 leading-[1.7] font-light text-[15px]">{intro}</p>
+                      <p className="text-gray-100/90 leading-[1.7] font-semibold text-[15px]">{intro}</p>
 
                       {sciLine && (
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-500/8 border border-green-500/20">
@@ -614,7 +619,7 @@ export default function Shop() {
                                 <span className="mt-[3px] w-4 h-4 rounded-full bg-green-500/10 border border-green-500/25 flex items-center justify-center shrink-0">
                                   <span className="text-green-400 text-[8px]">✦</span>
                                 </span>
-                                <span className="text-gray-200/80 text-sm leading-[1.6] font-light">{b.replace(/^•\s*/, "")}</span>
+                                <span className="text-gray-100/85 text-sm leading-[1.6] font-semibold">{b.replace(/^•\s*/, "")}</span>
                               </li>
                             ))}
                           </ul>

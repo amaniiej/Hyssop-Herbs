@@ -80,7 +80,8 @@
     "id": 12,
     "image": "/images/Ashwagandha.webp",
     "title": "Ashwagandha",
-    "description": "Ashwagandha (ግዜዋ) is a time-honoured adaptogenic root used in traditional medicine for centuries.\nScientific name: Withania somnifera\n• Traditionally used for stress support\n• May support sleep quality\n• Studied for stress and anxiety symptoms\n• Traditionally used to support vitality\n• May support physical performance",
+    "amharic": "ግዜዋ",
+    "description": "Ashwagandha is a time-honoured adaptogenic root used in traditional medicine for centuries.\nScientific name: Withania somnifera\n• Traditionally used for stress support\n• May support sleep quality\n• Studied for stress and anxiety symptoms\n• Traditionally used to support vitality\n• May support physical performance",
     "price": "$11.00"
   },
   {
