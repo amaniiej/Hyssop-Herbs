@@ -25,7 +25,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-50 text-xs leading-relaxed font-semimedium italic">
-              "Healing Begins With Nature." Global ancestral wellness remedies.
+              "Healing Begins With Nature, a Gift from God." Global ancestral wellness remedies.
             </p>
             <div className="flex gap-4 text-lg text-gray-500 pt-1">
                <a href="https://www.facebook.com/share/17KVuWgHUN/" target="_blank" className="hover:text-amber-400 transition-colors"><FaFacebook /></a>

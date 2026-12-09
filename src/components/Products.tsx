@@ -9,6 +9,8 @@ interface Product {
   price: string;
   description: string;
   image: string;
+  amharic?: string;
+  scientific?: string;
 }
 
 export default function Products() {
@@ -43,9 +45,9 @@ export default function Products() {
   }, [selectedProduct]);
 
   const products: Product[] = [
-    { id: 1, title: "Soursop Leaves",    category: "Medicinal Herbs", price: "$12.00", image: "/images/herb-face-mask.webp",      description: "Soursop leaves are traditionally used in herbal medicine for their potential health benefits, including promoting relaxation, supporting the immune system, and aiding digestion." },
-    { id: 2, title: "Passion Flower",    category: "Medicinal Herbs", price: "$12.00", image: "/images/passion-flower.webp",       description: "A fast-growing vine known for exotic blooms used historically for relaxation and sleep support, attracting pollinators with its distinctive corona of filaments." },
-    { id: 3, title: "Calendula Flower",  category: "Medicinal Herbs", price: "$12.00", image: "/images/Calendula-flower.webp",     description: "Organic yellow to bright orange blooms valued for skin-soothing, anti-inflammatory properties. Infused into oils for balms or steeped into tea to support cellular restoration." },
+    { id: 1, title: "Soursop Leaves",    category: "Medicinal Herbs", price: "$12.00", image: "/images/herb-face-mask.webp",      scientific: "Annona muricata", description: "Soursop leaves are traditionally used in herbal medicine for their potential health benefits, including promoting relaxation, supporting the immune system, and aiding digestion." },
+    { id: 2, title: "Passion Flower",    category: "Medicinal Herbs", price: "$12.00", image: "/images/passion-flower.webp",       scientific: "Passiflora incarnata", description: "A fast-growing vine known for exotic blooms used historically for relaxation and sleep support, attracting pollinators with its distinctive corona of filaments." },
+    { id: 3, title: "Calendula Flower",  category: "Medicinal Herbs", price: "$12.00", image: "/images/Calendula-flower.webp",     scientific: "Calendula officinalis", description: "Organic yellow to bright orange blooms valued for skin-soothing, anti-inflammatory properties. Infused into oils for balms or steeped into tea to support cellular restoration." },
     { id: 4, title: "Women's Cleansing", category: "Medicinal Herbs", price: "$11.00", image: "/images/WOMENs CLEANSING.webp",     description: "A deeply restorative and gentle blend crafted specifically for women's holistic wellness. Formulated to support natural cleansing, hormonal balance, and inner vitality." },
   ];
 
@@ -75,7 +77,12 @@ export default function Products() {
           <div className="mb-8">
             <span className="text-green-400 text-[10px] tracking-[0.5em] uppercase mb-2 block font-black">{selectedProduct.category}</span>
             <h2 className="text-4xl md:text-5xl font-serif mb-3 text-white leading-tight">{selectedProduct.title}</h2>
-            <p className="text-2xl font-bold text-white/90 mb-6">{selectedProduct.price}</p>
+            {selectedProduct.scientific && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 rounded-full bg-green-500/10 border border-green-500/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400/80 shrink-0" />
+                <span className="text-green-300/90 text-xs italic tracking-wide">{selectedProduct.scientific}</span>
+              </div>
+            )}
             <div className="h-px w-12 bg-green-500/40 mb-8" />
             <p className="text-gray-300 leading-relaxed font-light text-base italic">{selectedProduct.description}</p>
           </div>
@@ -140,9 +147,14 @@ export default function Products() {
                     </div>
                     <div className="px-4 py-3">
                       <h3 className="text-sm font-serif text-white mb-1 group-hover:text-[#C6FF1A] transition-colors line-clamp-1">{product.title}</h3>
-                      <p className="text-gray-500 text-[7px] tracking-[0.3em] uppercase mb-3">{product.category}</p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-sm font-bold text-[#C6FF1A]">{product.price}</p>
+                      <p className="text-gray-500 text-[7px] tracking-[0.3em] uppercase mb-2">{product.category}</p>
+                      {product.scientific && (
+                        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 mb-2 rounded-full bg-green-500/10 border border-green-500/25">
+                          <span className="w-1 h-1 rounded-full bg-green-400/80 shrink-0" />
+                          <span className="text-[8px] italic text-green-300/90 tracking-wide truncate">{product.scientific}</span>
+                        </div>
+                      )}
+                      <div className="flex items-center justify-end">
                         <div className="w-6 h-6 rounded-full bg-[#C6FF1A]/10 border border-[#C6FF1A]/30 flex items-center justify-center text-[#C6FF1A] group-hover:bg-[#C6FF1A] group-hover:text-[#1B4433] transition-all duration-300">
                           <span className="text-[10px]">→</span>
                         </div>

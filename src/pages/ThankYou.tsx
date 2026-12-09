@@ -21,7 +21,7 @@ export default function ThankYou() {
   const orderNo = params.get("order") ?? "";
 
   const [view, setView]       = useState<View>(txRef ? "checking" : "notfound");
-  const [status, setStatus]   = useState<PaymentStatus | null>(null);
+  const [, setStatus]   = useState<PaymentStatus | null>(null);
   const [whatsappNumber, setWhatsappNumber] = useState(import.meta.env.VITE_MERCHANT_WHATSAPP ?? "12147567361");
   const timerRef = useRef<number | null>(null);
 
@@ -73,8 +73,6 @@ export default function ThankYou() {
     };
   }, [txRef]);
 
-  const amountLabel = status ? `${status.amount.toLocaleString("en-US")} ${status.currency}` : "";
-
   const waFallbackUrl = buildWhatsAppOrderUrl(whatsappNumber, {
     orderId: txRef || `HY-${orderNo}` || "—",
     name: "Chapa customer",
@@ -82,7 +80,6 @@ export default function ThankYou() {
     phone: "-",
     location: "-",
     items: "Order placed via online checkout (see order record)",
-    total: amountLabel || "—",
     notes: "Online payment did not complete — confirming via WhatsApp",
   });
 
@@ -104,7 +101,7 @@ export default function ThankYou() {
               <h1 className="text-3xl md:text-4xl font-serif text-white">Confirming your payment…</h1>
               <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
                 {txRef ? (
-                  <>Order <span className="font-mono text-[#C6FF1A]">{txRef}</span>{amountLabel ? <> · {amountLabel}</> : null}.<br />
+                  <>Order <span className="font-mono text-[#C6FF1A]">{txRef}</span>.<br />
                   This usually takes a few seconds. Please keep this page open.</>
                 ) : "Loading your order…"}
               </p>
@@ -121,7 +118,6 @@ export default function ThankYou() {
               <div className="bg-green-500/10 border border-green-500/20 px-8 py-4 rounded-2xl">
                 <span className="text-[10px] tracking-[0.2em] uppercase text-green-400 block mb-1">Order Confirmed</span>
                 <span className="text-lg font-mono font-bold text-white tracking-widest">{txRef}</span>
-                {amountLabel && <span className="block text-sm text-gray-400 mt-1">{amountLabel}</span>}
               </div>
               <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
                 Thank you for trusting Hyssop Herbs &amp; Wellness. Your organic remedies are being prepared
@@ -142,7 +138,7 @@ export default function ThankYou() {
               </h1>
               <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
                 {txRef ? (
-                  <>Order <span className="font-mono text-[#C6FF1A]">{txRef}</span>{amountLabel ? <> · {amountLabel}</> : null}.<br /></>
+                  <>Order <span className="font-mono text-[#C6FF1A]">{txRef}</span>.<br /></>
                 ) : null}
                 No payment was received{view === "expired" ? " within the 1-hour window" : ""}.
                 Your order is safe — you can complete it with us directly on WhatsApp.

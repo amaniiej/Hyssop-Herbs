@@ -27,7 +27,8 @@ interface Product {
   id: number;
   uuid?: string;      // hyssop_products id — present when loaded from the live catalog
   title: string;
-  amharic?: string;   // Amharic name — shown under the English title in the modal
+  amharic?: string;   // Amharic name — shown under the English title
+  scientific?: string; // Scientific name — shown on cards and in the modal
   category?: string;  // optional — your JSON may not have it
   price: string;      // display price (ETB when uuid is present, e.g. "1,980 ETB")
   priceEtb?: number;  // numeric ETB — used for the cart total / Chapa
@@ -85,54 +86,50 @@ export default function Shop() {
 
   useEffect(() => {
     async function loadProducts() {
-      // 1. Live catalog (hyssop_products + ETB prices) — uuid-backed, Chapa-ready
+      // ── Bundled JSON is the source of truth for product CONTENT ──
+      // (amharic, scientific name, description, benefits, images).
+      // The live Supabase catalog only ENRICHES matching products with
+      // uuid + ETB/USD prices so online payment keeps working.
+      const localProducts: Product[] = (productsData as Product[]).map(p => ({
+        ...p,
+        category: p.category ?? "Medicinal Herbs",
+      }));
+
+      const key = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+
       try {
         const catalog: CatalogProduct[] = await loadCatalog();
         if (catalog.length > 0) {
-          setProducts(catalog.map((p, i) => ({
-            id: i + 1,
-            uuid: p.uuid,
-            title: p.title,
-            amharic: p.amharic,
-            description: p.description,
-            image: p.image,
-            category: p.category,
-            price: `${p.priceEtb.toLocaleString("en-US")} ETB`,
-            priceEtb: p.priceEtb,
-            priceUsd: p.priceUsd,
-          })));
+          const dbByKey = new Map(catalog.map(p => [key(p.title), p]));
+          const merged = localProducts.map(p => {
+            const k = key(p.title);
+            let db = dbByKey.get(k);
+            // tolerate small name differences, e.g. "Soursop Graviola" vs "Soursop Graviola Leaves"
+            if (!db) {
+              for (const [dk, row] of dbByKey) {
+                if (dk.startsWith(k) || k.startsWith(dk)) { db = row; break; }
+              }
+            }
+            if (!db) return p; // new product — shown from JSON, checkout via WhatsApp
+            return {
+              ...p,
+              uuid: db.uuid,
+              price: `${db.priceEtb.toLocaleString("en-US")} ETB`,
+              priceEtb: db.priceEtb,
+              priceUsd: db.priceUsd,
+            };
+          });
+          // Same order the live catalog used (alphabetical by name)
+          merged.sort((a, b) => a.title.localeCompare(b.title));
+          setProducts(merged);
           return;
         }
       } catch (err) {
-        console.warn("Live catalog unavailable, falling back:", err);
+        console.warn("Live catalog unavailable, using bundled JSON:", err);
       }
-      // 2. Legacy Supabase products table (no uuid — WhatsApp flow only)
-      try {
-        if (supabase) {
-          const { data, error } = await supabase
-            .from("products")
-            .select("*")
-            .order("id", { ascending: true });
-          if (!error && data && data.length > 0) {
-            setProducts(data.map((p: any) => ({
-              id: Number(p.id),
-              title: p.title,
-              description: p.description,
-              price: p.price,
-              image: p.image,
-              category: p.category ?? "Medicinal Herbs"
-            })));
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn("Failed to load products from Supabase, using fallback:", err);
-      }
-      // 3. Bundled JSON (no uuid — WhatsApp flow only)
-      setProducts((productsData as Product[]).map(p => ({
-        ...p,
-        category: p.category ?? "Medicinal Herbs",
-      })));
+      // Same alphabetical order as the live catalog
+      localProducts.sort((a, b) => a.title.localeCompare(b.title));
+      setProducts(localProducts);
     }
     loadProducts();
   }, []);
@@ -211,18 +208,6 @@ export default function Shop() {
   }, [cart]);
 
   const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
-  // ETB total when items come from the live catalog; USD otherwise (WhatsApp-only items)
-  const cartIsEtb = cart.every(i => typeof i.priceEtb === "number");
-  const cartTotal = cart.reduce((s, i) =>
-    typeof i.priceEtb === "number"
-      ? s + i.priceEtb * i.quantity
-      : s + parseFloat(i.price.replace(/[^0-9.]/g, "")) * i.quantity
-  , 0);
-  const cartTotalLabel = cart.length === 0
-    ? ""
-    : cartIsEtb
-      ? `${cartTotal.toLocaleString("en-US")} ETB`
-      : `$${cartTotal.toFixed(2)}`;
 
   // ── Scroll lock ──
   const savedScrollY = useRef(0);
@@ -330,12 +315,7 @@ export default function Shop() {
       : cart.map(i => ({ ...i }));
 
   const buildOrderItems = () =>
-    orderItemsList().map(i => `${i.title} × ${i.quantity} — ${i.price}`).join("\n");
-
-  const totalLabel = () =>
-    cartSource === "direct" && selectedProduct
-      ? selectedProduct.price
-      : cartTotalLabel;
+    orderItemsList().map(i => `${i.title} × ${i.quantity}`).join("\n");
 
   // Online payment is only possible when every item came from the live catalog (uuid-backed)
   const allItemsPayable = () => {
@@ -354,7 +334,6 @@ export default function Shop() {
 
     const address = `${city}, ${country}`;
     const items  = buildOrderItems();
-    const total  = totalLabel();
 
     // 1. Try the Chapa online checkout (edge function creates the order)
     if (allItemsPayable()) {
@@ -384,7 +363,7 @@ export default function Shop() {
         if (cartSource === "cart") setCart([]);
         const waUrl = buildWhatsAppOrderUrl(whatsappNumber, {
           orderId: res.tx_ref, name, email, phone,
-          location: `${city}, ${country}`, items, total, notes,
+          location: `${city}, ${country}`, items, notes,
         });
         window.open(waUrl, "_blank");
         setSubmitting(false);
@@ -406,7 +385,7 @@ export default function Shop() {
         customer_country: country,
         customer_city:    city,
         order_items:      items,
-        total_amount:     total,
+        total_amount:    "—",
         notes:            notes || null,
         status:           "pending",
         source:           cartSource,
@@ -420,7 +399,7 @@ export default function Shop() {
 
       const waUrl = buildWhatsAppOrderUrl(whatsappNumber, {
         orderId: `HY-${orderId}`, name, email, phone,
-        location: `${city}, ${country}`, items, total, notes,
+        location: `${city}, ${country}`, items, notes,
       });
       window.open(waUrl, "_blank");
 
@@ -465,7 +444,6 @@ export default function Shop() {
               phone: form.phone,
               location: `${form.city}, ${form.country}`,
               items: buildOrderItems(),
-              total: totalLabel(),
               notes: form.notes,
             })}
             target="_blank"
@@ -492,17 +470,9 @@ export default function Shop() {
               <div className="mt-2 mb-3 rounded-xl bg-white/3 border border-white/10 px-4 py-3">
                 {cart.map(i => (
                   <div key={i.id} className="flex justify-between text-xs text-gray-400 py-0.5">
-                    <span>{i.title} × {i.quantity}</span>
-                    <span>
-                      {typeof i.priceEtb === "number"
-                        ? `${(i.priceEtb * i.quantity).toLocaleString("en-US")} ETB`
-                        : `$${(parseFloat(i.price.replace(/[^0-9.]/g, "")) * i.quantity).toFixed(2)}`}
-                    </span>
+                    <span>{i.title}{i.amharic ? ` · ${i.amharic}` : ""} × {i.quantity}</span>
                   </div>
                 ))}
-                <div className="flex justify-between text-xs text-green-400 font-bold border-t border-white/10 pt-2 mt-2">
-                  <span>Total</span><span>{cartTotalLabel}</span>
-                </div>
               </div>
             )}
             <p className="text-gray-500 text-xs italic">Fill in your details — we'll contact you to confirm & arrange delivery.</p>
@@ -589,24 +559,24 @@ export default function Shop() {
                 </span>
                 <h2 className="text-3xl md:text-4xl font-serif mb-1 text-white leading-tight">{selectedProduct.title}</h2>
                 {selectedProduct.amharic && (
-                  <p className="text-green-300/80 text-lg font-semibold tracking-wide mb-2">{selectedProduct.amharic}</p>
+                  <p className="text-3xl md:text-4xl font-serif text-green-300/90 leading-tight">{selectedProduct.amharic}</p>
                 )}
-                <p className="text-xl font-bold text-white/80 mb-5">{selectedProduct.price}</p>
-                <div className="h-px w-10 bg-green-500/30 mb-6" />
+                <div className="h-px w-10 bg-green-500/30 mt-5 mb-6" />
                 {/* Structured description: first line = intro, "Scientific name:" = tag, • = benefit bullets */}
                 {(() => {
                   const lines = selectedProduct.description.split("\n").filter(Boolean);
                   const intro = lines[0];
-                  const sciLine = lines.find(l => l.startsWith("Scientific name:"));
-                  const bullets = lines.slice(1).filter(l => l.startsWith("•"));
+                  const sciName = selectedProduct.scientific
+                    ?? lines.find(l => l.startsWith("Scientific name:"))?.replace("Scientific name: ", "");
+                  const bullets = lines.filter(l => l.startsWith("•"));
                   return (
                     <div className="space-y-5">
                       <p className="text-gray-100/90 leading-[1.7] font-semibold text-[15px]">{intro}</p>
 
-                      {sciLine && (
+                      {sciName && (
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-500/8 border border-green-500/20">
                           <span className="w-1.5 h-1.5 rounded-full bg-green-400/80 shrink-0" />
-                          <span className="text-green-300/90 text-xs italic tracking-wide">{sciLine.replace("Scientific name: ", "")}</span>
+                          <span className="text-green-300/90 text-xs italic tracking-wide">{sciName}</span>
                         </div>
                       )}
 
@@ -720,7 +690,7 @@ export default function Shop() {
                 <img src={item.image} className="w-14 h-14 rounded-xl object-cover shrink-0" alt={item.title} />
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm font-serif truncate">{item.title}</p>
-                  <p className="text-green-400 text-xs font-bold mt-0.5">{item.price}</p>
+                  {item.amharic && <p className="text-green-400/90 text-xs font-semibold mt-0.5 truncate">{item.amharic}</p>}
                   <div className="flex items-center gap-2 mt-2">
                     <button onClick={() => updateQty(item.id, -1)}
                       className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white cursor-pointer transition-all">
@@ -744,10 +714,6 @@ export default function Shop() {
 
         {cart.length > 0 && (
           <div className="px-6 py-5 border-t border-white/8">
-            <div className="flex justify-between text-sm mb-4">
-              <span className="text-gray-400">Total</span>
-              <span className="text-white font-bold">{cartTotalLabel}</span>
-            </div>
             <button onClick={openCartOrder}
               className="w-full py-4 rounded-2xl text-white font-black text-[11px] uppercase tracking-[0.2em] cursor-pointer transition-all"
               style={{ background: "rgba(34,197,94,0.25)", border: "1px solid rgba(52,211,153,0.3)", boxShadow: "inset 0 0 14px rgba(74,222,128,0.2)" }}
@@ -860,12 +826,17 @@ export default function Shop() {
                       <div className="absolute inset-0 bg-linear-to-t from-[#0b1f1a] to-transparent opacity-40" />
                     </div>
                     <div className="px-3 sm:px-5 py-2.5 sm:py-4">
-                      <h3 className="text-sm sm:text-lg font-serif text-white mb-0.5 truncate">{product.title}</h3>
-                      <p className="text-[7px] sm:text-[8px] tracking-[0.3em] uppercase text-gray-500 mb-2 sm:mb-3">
-                        {product.category ?? "Medicinal Herbs"}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-sm sm:text-base font-bold text-[#C6FF1A]">{product.price}</p>
+                      <h3 className="text-sm sm:text-lg font-serif text-white leading-tight truncate">{product.title}</h3>
+                      {product.amharic && (
+                        <p className="text-sm sm:text-lg font-serif text-green-300/90 leading-tight truncate">{product.amharic}</p>
+                      )}
+                      {product.scientific && (
+                        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 mt-1 rounded-full bg-green-500/8 border border-green-500/20">
+                          <span className="w-1 h-1 rounded-full bg-green-400/80 shrink-0" />
+                          <span className="text-[9px] sm:text-[10px] italic text-green-300/90 tracking-wide truncate">{product.scientific}</span>
+                        </div>
+                      )}
+                      <div className="flex items-center justify-end mt-2 sm:mt-3">
                         <button
                           onClick={e => { e.stopPropagation(); addToCart(product); setCartOpen(true); }}
                           className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/10 flex items-center justify-center text-[10px] text-white/40 hover:text-green-400 hover:border-green-400/50 transition-all cursor-pointer"

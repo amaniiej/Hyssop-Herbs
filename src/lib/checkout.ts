@@ -19,6 +19,7 @@ export interface CatalogProduct {
   uuid: string;          // hyssop_products.id — required for online payment
   title: string;
   amharic?: string;      // Amharic name — rendered under the English title
+  scientific?: string;   // Scientific name — shown on cards and in the modal
   description: string;
   image: string;
   category: string;
@@ -34,7 +35,7 @@ export async function loadCatalog(): Promise<CatalogProduct[]> {
   if (!supabaseConfigured) return [];
   try {
     const [prodRes, priceRes] = await Promise.all([
-      fetch(`${SUPABASE_URL}/rest/v1/hyssop_products?select=id,name,amharic_name,description,image_url&is_active=eq.true&order=name.asc`, {
+      fetch(`${SUPABASE_URL}/rest/v1/hyssop_products?select=id,name,amharic_name,scientific_name,description,image_url&is_active=eq.true&order=name.asc`, {
         headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` },
       }),
       fetch(`${SUPABASE_URL}/rest/v1/product_prices?select=product_id,currency,unit_price`, {
@@ -42,7 +43,7 @@ export async function loadCatalog(): Promise<CatalogProduct[]> {
       }),
     ]);
     if (!prodRes.ok || !priceRes.ok) return [];
-    const products: Array<{ id: string; name: string; amharic_name: string | null; description: string | null; image_url: string | null }> = await prodRes.json();
+    const products: Array<{ id: string; name: string; amharic_name: string | null; scientific_name: string | null; description: string | null; image_url: string | null }> = await prodRes.json();
     const prices: Array<{ product_id: string; currency: string; unit_price: string }> = await priceRes.json();
 
     const etb = new Map<string, number>();
@@ -58,6 +59,7 @@ export async function loadCatalog(): Promise<CatalogProduct[]> {
         uuid: p.id,
         title: p.name,
         amharic: p.amharic_name ?? undefined,
+        scientific: p.scientific_name ?? undefined,
         description: p.description ?? "",
         image: p.image_url ?? "/images/hysspo-bg-preview.webp",
         category: "Medicinal Herbs",
@@ -178,12 +180,12 @@ export function buildWhatsAppOrderUrl(
     phone: string;
     location: string;
     items: string;
-    total: string;
+    total?: string;
     notes?: string;
   },
 ): string {
   const num = whatsappNumber.replace(/[^0-9]/g, "");
-  const text = [
+  const lines = [
     "🌿 *HYSSOP HERBS - NEW ORDER* 🌿",
     "----------------------------------------",
     `*Order ID:* ${info.orderId}`,
@@ -194,11 +196,14 @@ export function buildWhatsAppOrderUrl(
     "",
     "*Items Ordered:*",
     info.items,
-    "",
-    `*Total Amount:* ${info.total}`,
+  ];
+  if (info.total) {
+    lines.push("", `*Total Amount:* ${info.total}`);
+  }
+  lines.push(
     `*Notes:* ${info.notes || "None"}`,
     "----------------------------------------",
     "Please reply to confirm payment and shipping details. Thank you!",
-  ].join("\n");
-  return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+  );
+  return `https://wa.me/${num}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

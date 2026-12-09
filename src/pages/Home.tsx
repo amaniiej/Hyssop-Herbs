@@ -17,18 +17,17 @@ export default function Home() {
   return (
     <div className="bg-[#EEE4D0] text-[#0b1f1a]">
       <SEO
-        title="Hyssop Herbs & Wellness | Organic Ethiopian Herbal Remedies"
-        description="Shop 100% organic Ethiopian herbal remedies for liver health, blood sugar, hormonal balance, fertility, gut health, and more. Trusted by the Ethiopian diaspora in the USA and Canada."
+        title="Hyssop Herbs & Wellness | Organic Herbs for Better Health."
+        description="Shop 100% organic herbs for men's and women's health support."
         url="https://hyssopherbs.com"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "Hyssop Herbs & Wellness",
-          "description": "Organic Ethiopian herbal remedies for liver health, blood sugar, hormonal balance, fertility support, gut health, and holistic wellness. Serving the Ethiopian diaspora in the USA and Canada.",
+          "description": "100% organic herbs for men's and women's health support.",
           "url": "https://hyssopherbs.com",
           "logo": "https://hyssopherbs.com/logo.png",
           "image": "https://hyssopherbs.com/images/hero-img.webp",
-          "priceRange": "$",
           "telephone": "+12147567361",
           "address": {
             "@type": "PostalAddress",
