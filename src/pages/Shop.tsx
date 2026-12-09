@@ -555,7 +555,7 @@ export default function Shop() {
     >
       <div
         className="relative w-full max-w-5xl bg-[#061411]/85 backdrop-blur-[60px] border border-white/10 rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row"
-        style={{ boxShadow: "0 0 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.07)", maxHeight: "88vh" }}
+        style={{ boxShadow: "0 0 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.07)", maxHeight: "92vh", height: "92vh" }}
         onClick={e => e.stopPropagation()}
       >
         <button onClick={closeModal}
@@ -579,8 +579,7 @@ export default function Shop() {
           {modalStep === "info" && (
             <div
               ref={modalScrollRef}
-              className="flex flex-col justify-between p-8 md:p-12 overflow-y-auto modal-scroll h-full"
-              style={{ touchAction: "pan-y", overscrollBehavior: "contain" }}
+              className="flex flex-col justify-between p-8 md:p-12 overflow-y-auto modal-scroll h-full"              style={{ touchAction: "pan-y", overscrollBehavior: "contain" }}
             >
               <div>
                 <span className="text-green-400 text-[10px] tracking-[0.5em] uppercase mb-2 block font-black">
@@ -589,7 +588,29 @@ export default function Shop() {
                 <h2 className="text-3xl md:text-4xl font-serif mb-2 text-white leading-tight">{selectedProduct.title}</h2>
                 <p className="text-xl font-bold text-white/80 mb-5">{selectedProduct.price}</p>
                 <div className="h-px w-10 bg-green-500/30 mb-5" />
-                <p className="text-gray-300/80 leading-relaxed font-light text-sm italic">{selectedProduct.description}</p>
+                {/* Structured description: first line = intro, remaining lines starting with • = bullets */}
+                {(() => {
+                  const lines = selectedProduct.description.split("\n").filter(Boolean);
+                  const intro = lines[0];
+                  const bullets = lines.slice(1).filter(l => l.startsWith("•"));
+                  const rest = lines.slice(1).filter(l => !l.startsWith("•"));
+                  return (
+                    <div className="space-y-3">
+                      <p className="text-gray-300/80 leading-relaxed font-light text-sm italic">{intro}</p>
+                      {rest.map((l, i) => <p key={i} className="text-gray-400/70 text-xs leading-relaxed">{l}</p>)}
+                      {bullets.length > 0 && (
+                        <ul className="space-y-1.5 pt-1">
+                          {bullets.map((b, i) => (
+                            <li key={i} className="flex items-start gap-2 text-gray-300/75 text-xs leading-relaxed">
+                              <span className="text-green-400 mt-0.5 shrink-0">✦</span>
+                              <span>{b.replace(/^•\s*/, "")}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
               <div className="flex gap-3 mt-6 shrink-0">
                 <button
