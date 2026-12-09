@@ -108,13 +108,14 @@ async function dateRange(days) {
 // verify-token: get the HTML file token we must deploy on the site
 // verify-confirm: after the file is live, make the service account an owner
 const VERIF_API = "https://www.googleapis.com/siteVerification/v1";
+const VERIF_METHOD = "META";
 const VERIF_SITE = "https://hyssopherbs.com/";
 
 async function verifToken() {
   const { access_token } = await getScopedToken(
     "https://www.googleapis.com/auth/siteverification"
   );
-  const res = await fetch(`${VERIF_API}/token?verificationMethod=FILE`, {
+  const res = await fetch(`${VERIF_API}/token?verificationMethod=${VERIF_METHOD}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ site: { type: "SITE", identifier: VERIF_SITE } }),
@@ -122,8 +123,8 @@ async function verifToken() {
   const text = await res.text();
   if (!res.ok) return console.error("getToken failed:", res.status, text.slice(0, 300));
   const data = JSON.parse(text);
-  console.log(`Deploy this file at https://hyssopherbs.com/${data.token}`);
-  console.log("Content: exactly the token string, no HTML, no newline.");
+  console.log(`Add this meta tag to index.html head:`);
+  console.log(`<meta name="google-site-verification" content="${data.token}" />`);
 }
 
 async function verifConfirm() {
@@ -131,7 +132,7 @@ async function verifConfirm() {
     "https://www.googleapis.com/auth/siteverification"
   );
   const res = await fetch(
-    `${VERIF_API}/webResource?verificationMethod=FILE`,
+    `${VERIF_API}/webResource?verificationMethod=${VERIF_METHOD}`,
     {
       method: "POST",
       headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
