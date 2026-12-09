@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import { FaChevronLeft, FaChevronRight, FaShoppingBag, FaTrash, FaMinus, FaPlus, FaCheckCircle, FaSearch, FaTimes } from "react-icons/fa";
 import { createClient } from "@supabase/supabase-js";
 import { loadCatalog, createCheckout, buildWhatsAppOrderUrl, type CatalogProduct } from "../lib/checkout";
+import { productSlug } from "../lib/slugs";
 
 // ── Real product data — bundled at build time by Vite, cannot fail at runtime ──
 import productsData from "../data/products.json";
@@ -619,6 +620,13 @@ export default function Shop() {
                   Order Now →
                 </button>
               </div>
+              <Link
+                to={`/product/${productSlug(selectedProduct.title)}`}
+                onClick={closeModal}
+                className="block mt-4 text-center text-[10px] uppercase tracking-[0.25em] text-[#EEE4D0]/40 hover:text-[#C6FF1A] transition-colors"
+              >
+                View Full Details →
+              </Link>
             </div>
           )}
 

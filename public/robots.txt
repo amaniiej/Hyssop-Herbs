@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /consultation-confirmed
+Disallow: /thank-you
 
 Sitemap: https://hyssopherbs.com/sitemap.xml

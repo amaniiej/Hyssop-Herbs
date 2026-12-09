@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 
 const Home                  = lazy(() => import("./pages/Home"));
 const Shop                  = lazy(() => import("./pages/Shop"));
+const ProductPage           = lazy(() => import("./pages/ProductPage"));
 const AboutPage             = lazy(() => import("./pages/AboutPage"));
 const ContactPage           = lazy(() => import("./pages/ContactPage"));
 const ConsultationConfirmed = lazy(() => import("./pages/ConsultationConfirmed"));
@@ -14,6 +15,7 @@ export default function App() {
       <Routes>
         <Route path="/"                       element={<Home />} />
         <Route path="/shop"                   element={<Shop />} />
+        <Route path="/product/:slug"          element={<ProductPage />} />
         <Route path="/about"                  element={<AboutPage />} />
         <Route path="/contact"                element={<ContactPage />} />
         <Route path="/consultation-confirmed" element={<ConsultationConfirmed />} />
