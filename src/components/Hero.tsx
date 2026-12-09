@@ -48,7 +48,7 @@ export default function Hero() {
       <div className="relative z-10 flex flex-col justify-center md:justify-end min-h-screen pb-10 md:pb-20 px-8 md:px-16 max-w-350 mx-auto">
         <div className="max-w-xl">
 
-          <h1 className="font-serif text-[1.45rem] sm:text-2xl md:text-3xl lg:text-[2.75rem] leading-[1.15] text-white mb-4 drop-shadow-[0_2px_20px_rgba(0,0,0,0.55)]">
+          <h1 className="font-serif text-[2.9rem] sm:text-3xl md:text-[3.75rem] lg:text-[5.5rem] leading-[1.12] text-white mb-4 drop-shadow-[0_2px_20px_rgba(0,0,0,0.55)]">
             <span className="block italic font-medium">&ldquo;The leaves of the tree are</span>
             <span className="block italic font-medium">for the <span className="text-[#C6FF1A] not-italic font-semibold">healing</span> of the <span className="text-[#C6FF1A] not-italic font-semibold">nations</span>&rdquo;</span>
           </h1>
