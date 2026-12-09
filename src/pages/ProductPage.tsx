@@ -137,7 +137,8 @@ export default function ProductPage() {
                 <ul className="space-y-3">
                   {bullets.map((b, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="mt-[3px] w-4 h-4 rounded-full bg-green-500/10 border border-green-500/25 flex items-center justify-center shrink-0">
+                      <span className="mt-[
+                      3px] w-4 h-4 rounded-full bg-green-500/10 border border-green-500/25 flex items-center justify-center shrink-0">
                         <span className="text-green-400 text-[8px]">✦</span>
                       </span>
                       <span className="text-gray-100/85 text-sm leading-[1.6] font-semibold">{b}</span>

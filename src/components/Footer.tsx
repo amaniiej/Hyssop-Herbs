@@ -1,7 +1,11 @@
 import { FaFacebook, FaInstagram, FaYoutube, FaTiktok, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import productsData from "../data/products.json";
+import { productSlug } from "../lib/slugs";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const products = productsData as Array<{ id: number; title: string }>;
 
   return (
     // Height cut by 50%: pt-10 pb-5 (was pt-20 pb-10). Background shifted to distinct Charcoal Ink (#061411)
@@ -94,6 +98,22 @@ export default function Footer() {
             </div>
           </div>
 
+        </div>
+
+        {/* --- HERB DIRECTORY — internal links so every product page is crawlable sitewide --- */}
+        <div className="pt-6 border-t border-white/5">
+          <h3 className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-black mb-3">Our Herbs</h3>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {products.map(p => (
+              <Link
+                key={p.id}
+                to={`/product/${productSlug(p.title)}`}
+                className="text-gray-400 text-[11px] font-light hover:text-[#C6FF1A] transition-colors"
+              >
+                {p.title}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* --- BOTTOM BAR (Tightened margin pt-4 instead of pt-8) --- */}
