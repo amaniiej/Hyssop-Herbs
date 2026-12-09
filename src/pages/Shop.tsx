@@ -587,26 +587,38 @@ export default function Shop() {
                 </span>
                 <h2 className="text-3xl md:text-4xl font-serif mb-2 text-white leading-tight">{selectedProduct.title}</h2>
                 <p className="text-xl font-bold text-white/80 mb-5">{selectedProduct.price}</p>
-                <div className="h-px w-10 bg-green-500/30 mb-5" />
-                {/* Structured description: first line = intro, remaining lines starting with • = bullets */}
+                <div className="h-px w-10 bg-green-500/30 mb-6" />
+                {/* Structured description: first line = intro, "Scientific name:" = tag, • = benefit bullets */}
                 {(() => {
                   const lines = selectedProduct.description.split("\n").filter(Boolean);
                   const intro = lines[0];
+                  const sciLine = lines.find(l => l.startsWith("Scientific name:"));
                   const bullets = lines.slice(1).filter(l => l.startsWith("•"));
-                  const rest = lines.slice(1).filter(l => !l.startsWith("•"));
                   return (
-                    <div className="space-y-3">
-                      <p className="text-gray-300/80 leading-relaxed font-light text-sm italic">{intro}</p>
-                      {rest.map((l, i) => <p key={i} className="text-gray-400/70 text-xs leading-relaxed">{l}</p>)}
+                    <div className="space-y-5">
+                      <p className="text-gray-200/90 leading-[1.7] font-light text-[15px]">{intro}</p>
+
+                      {sciLine && (
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-500/8 border border-green-500/20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-green-400/80 shrink-0" />
+                          <span className="text-green-300/90 text-xs italic tracking-wide">{sciLine.replace("Scientific name: ", "")}</span>
+                        </div>
+                      )}
+
                       {bullets.length > 0 && (
-                        <ul className="space-y-1.5 pt-1">
-                          {bullets.map((b, i) => (
-                            <li key={i} className="flex items-start gap-2 text-gray-300/75 text-xs leading-relaxed">
-                              <span className="text-green-400 mt-0.5 shrink-0">✦</span>
-                              <span>{b.replace(/^•\s*/, "")}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <div className="space-y-3">
+                          <p className="text-[9px] uppercase tracking-[0.35em] text-amber-400/70 font-black">Wellness Benefits</p>
+                          <ul className="space-y-2.5">
+                            {bullets.map((b, i) => (
+                              <li key={i} className="flex items-start gap-3">
+                                <span className="mt-[3px] w-4 h-4 rounded-full bg-green-500/10 border border-green-500/25 flex items-center justify-center shrink-0">
+                                  <span className="text-green-400 text-[8px]">✦</span>
+                                </span>
+                                <span className="text-gray-200/80 text-sm leading-[1.6] font-light">{b.replace(/^•\s*/, "")}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       )}
                     </div>
                   );
