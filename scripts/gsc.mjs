@@ -21,22 +21,28 @@ const SEARCH_API = "https://searchconsole.googleapis.com/webmasters/v3/sites";
 
 // ── Auth: service-account JWT → access token ──
 let cachedToken = null;
-async function getToken() {
-  if (cachedToken) return cachedToken;
-  if (!existsSync(KEY_FILE)) {
-    console.error(`Key file not found: ${KEY_FILE}`);
-    console.error("Create the service-account key and save it there (see setup notes).");
-    exit(1);
-  }
+async function getScopedToken(scope) {
   const key = JSON.parse(readFileSync(KEY_FILE, "utf8"));
-  const now = Math.floor(Date.now() / 1000);
+
+  // Detect clock skew against Google's servers (some machines run hours off)
+  let skew = 0;
+  try {
+    const head = await fetch("https://www.googleapis.com/", { method: "HEAD" });
+    const googleDate = head.headers.get("date");
+    if (googleDate) {
+      skew = Math.floor(Date.now() / 1000 - Math.floor(new Date(googleDate).getTime() / 1000));
+      if (Math.abs(skew) > 60) console.error(`[gsc] correcting clock skew of ${skew}s vs Google`);
+    }
+  } catch { /* ignore — use local clock */ }
+
+  const now = Math.floor(Date.now() / 1000) - skew;
   const header = { alg: "RS256", typ: "JWT" };
   const claims = {
     iss: key.client_email,
-    scope: "https://www.googleapis.com/auth/webmasters",
+    scope,
     aud: key.token_uri,
     iat: now,
-    exp: now + 3600,
+    exp: now + 3000,
   };
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const unsigned = `${b64(header)}.${b64(claims)}`;
@@ -58,7 +64,17 @@ async function getToken() {
     exit(1);
   }
   const { access_token, expires_in } = await res.json();
-  cachedToken = { access_token, expiresAt: Date.now() + expires_in * 1000 };
+  return { access_token, expiresAt: Date.now() + expires_in * 1000 };
+}
+
+async function getToken() {
+  if (!existsSync(KEY_FILE)) {
+    console.error(`Key file not found: ${KEY_FILE}`);
+    console.error("Create the service-account key and save it there (see setup notes).");
+    exit(1);
+  }
+  if (cachedToken && cachedToken.expiresAt > Date.now()) return cachedToken;
+  cachedToken = await getScopedToken("https://www.googleapis.com/auth/webmasters");
   return cachedToken;
 }
 
@@ -86,6 +102,47 @@ async function dateRange(days) {
   const start = new Date(Date.now() - days * 86400000);
   const iso = (d) => d.toISOString().slice(0, 10);
   return { startDate: iso(start), endDate: iso(end) };
+}
+
+// ── Service-account self-ownership via the Site Verification API ──
+// verify-token: get the HTML file token we must deploy on the site
+// verify-confirm: after the file is live, make the service account an owner
+const VERIF_API = "https://www.googleapis.com/siteVerification/v1";
+const VERIF_SITE = "https://hyssopherbs.com/";
+
+async function verifToken() {
+  const { access_token } = await getScopedToken(
+    "https://www.googleapis.com/auth/siteverification"
+  );
+  const res = await fetch(`${VERIF_API}/token?verificationMethod=FILE`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ site: { type: "SITE", identifier: VERIF_SITE } }),
+  });
+  const text = await res.text();
+  if (!res.ok) return console.error("getToken failed:", res.status, text.slice(0, 300));
+  const data = JSON.parse(text);
+  console.log(`Deploy this file at https://hyssopherbs.com/${data.token}`);
+  console.log("Content: exactly the token string, no HTML, no newline.");
+}
+
+async function verifConfirm() {
+  const { access_token } = await getScopedToken(
+    "https://www.googleapis.com/auth/siteverification"
+  );
+  const res = await fetch(
+    `${VERIF_API}/webResource?verificationMethod=FILE`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ site: { type: "SITE", identifier: VERIF_SITE } }),
+    }
+  );
+  const text = await res.text();
+  if (!res.ok) return console.error("verify failed:", res.status, text.slice(0, 300));
+  const data = JSON.parse(text);
+  console.log("✓ Service account is now a verified owner of", data.id);
+  console.log("Owners:", data.owners?.join(", "));
 }
 
 async function submitSitemap() {
@@ -199,6 +256,8 @@ async function inspectAll() {
 const [cmd, a1, a2] = argv.slice(2);
 switch (cmd) {
   case "submit-sitemap": await submitSitemap(); break;
+  case "verify-token": await verifToken(); break;
+  case "verify-confirm": await verifConfirm(); break;
   case "health": await health(Number(a1) || 28); break;
   case "queries": await queries(Number(a1) || 28, Number(a2) || 50); break;
   case "page-queries": await pageQueries(a1, Number(a2) || 90); break;
