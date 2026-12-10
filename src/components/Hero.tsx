@@ -50,7 +50,7 @@ export default function Hero() {
 
           <h1 className="font-serif text-[2.9rem] md:text-[2.75rem] leading-[1.12] text-white mb-4 drop-shadow-[0_2px_20px_rgba(0,0,0,0.55)]">
             <span className="italic font-medium">
-              &ldquo;The leaves of the tree are
+              &ldquo;The leaves of the tree are{" "}
               <br className="hidden md:block" />
               for the <span className="text-[#C6FF1A] not-italic font-semibold">healing</span> of the <span className="text-[#C6FF1A] not-italic font-semibold">nations</span>&rdquo;
             </span>
