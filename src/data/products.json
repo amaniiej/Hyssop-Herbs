@@ -5,7 +5,7 @@
     "title": "Papaya Leaf",
     "amharic": "የፓፓያ ቅጠል",
     "scientific": "Carica papaya",
-    "description": "Sun-dried papaya leaves, a traditional wellness tea treasured across the tropics.\n• Rich in antioxidants\n• Traditionally used to support digestion\n• Contains vitamins A and C\n• Traditionally used to support platelet wellness\n• Supports immune wellness",
+    "description": "Sun-dried papaya leaves, a traditional wellness tea treasured across the tropics.\n• Traditionally used to support digestion\n• Studied for its potential to support platelet levels in dengue fever\n• Contains antioxidants that may support immune health\n• Traditionally used to support liver function",
     "price": "$12.00"
   },
   {
@@ -14,7 +14,7 @@
     "title": "Mhyrr",
     "amharic": "ሞር",
     "scientific": "Commiphora myrrha",
-    "description": "Myrrh is an aromatic resin used for thousands of years in Ethiopian and Middle Eastern traditions.\n• Traditionally used for oral health\n• Contains antioxidant compounds\n• Used in traditional skin preparations\n• Studied for antimicrobial activity\n• Aromatic resin for traditional tonics",
+    "description": "Myrrh is an aromatic resin used for thousands of years in Ethiopian and Middle Eastern traditions.\n• Traditionally used for mouth ulcers and gum inflammation\n• May support oral hygiene and wound healing\n• Traditionally used to support digestion\n• May have antibacterial and anti-inflammatory properties",
     "price": "$15.00"
   },
   {
@@ -60,7 +60,7 @@
     "title": "Turmeric",
     "amharic": "እርድ",
     "scientific": "Curcuma longa",
-    "description": "Golden turmeric root, one of the most celebrated spices in traditional medicine.\n• Contains curcumin, a studied antioxidant\n• Traditionally used for joint comfort\n• Supports digestion\n• Traditionally used for heart wellness\n• Warms and supports the whole body",
+    "description": "Golden turmeric root, one of the most celebrated spices in traditional medicine.\n• May support joint comfort and reduce mild inflammation\n• Contains curcumin, a powerful antioxidant\n• Traditionally used to support digestion and liver health\n• May support heart and metabolic health",
     "price": "$9.00"
   },
   {
@@ -68,7 +68,7 @@
     "image": "/images/Castor oil Cold pressed.webp",
     "title": "Castor Oil Cold Pressed",
     "scientific": "Ricinus communis",
-    "description": "Cold-pressed castor oil, a household staple for hair, skin and traditional wellness.\n• Traditionally used for hair and scalp\n• Used in traditional skin preparations\n• Soothing massage oil\n• Traditionally used in castor-oil packs\n• Cold-pressed and unrefined",
+    "description": "Cold-pressed castor oil, a household staple for hair, skin and traditional wellness.\n• Traditionally used as a natural laxative\n• May support skin moisture and wound care\n• Traditionally used to support hair and scalp health\n• May help soothe dry, irritated skin",
     "price": "$12.00"
   },
   {
@@ -76,14 +76,14 @@
     "image": "/images/Avocado Leaf.webp",
     "title": "Avocado Leaf",
     "scientific": "Persea americana",
-    "description": "Avocado leaves make a calming traditional tea, valued in Ethiopian households.\n• Supports digestion\n• Contains antioxidant compounds\n• Traditionally used as a calming tea\n• Traditionally used for kidney wellness\n• Mild, gentle flavour",
+    "description": "Avocado leaves make a calming traditional tea, valued in Ethiopian households.\n• Traditionally used to support healthy blood pressure\n• May support blood sugar balance\n• Contains antioxidants that may support heart health\n• Traditionally used for digestive comfort",
     "price": "$10.00"
   },
   {
     "id": 11,
     "image": "/images/Shebe.webp",
     "title": "Shebe",
-    "description": "A treasured Ethiopian herb traditionally prepared as a calming wellness tea.\n• Traditional Ethiopian herbal preparation\n• Traditionally used for relaxation\n• Contains plant antioxidants\n• Traditionally used for general wellness\n• Prepared as a soothing tea",
+    "description": "Shebe is a traditional Ethiopian herb — but the local name covers more than one plant, so its exact identity varies by region.\n• Local plant name that requires proper botanical identification\n• Traditional use varies by region and preparation\n• No reliable wellness benefit can be confirmed without correct identification\n• Do not use without expert confirmation because of poisoning risk",
     "price": "$13.00"
   },
   {
@@ -101,7 +101,7 @@
     "title": "Lemon Leaf",
     "amharic": "የለሚን ቅጠል",
     "scientific": "Citrus limon",
-    "description": "Lemon leaves make a bright, citrus-scented traditional tea.\n• Supports digestion\n• Contains antioxidant compounds\n• Traditionally used for calm and sleep\n• Rich, citrus aroma\n• Gentle everyday tea",
+    "description": "Lemon leaves make a bright, citrus-scented traditional tea.\n• Traditionally used to support relaxation and sleep\n• May support digestive comfort\n• Traditionally used for cold and flu symptoms\n• Contains aromatic oils used in aromatherapy",
     "price": "$18.00"
   },
   {
@@ -117,7 +117,7 @@
     "title": "Guava Leaf",
     "amharic": "ጉዋቫ",
     "scientific": "Psidium guajava",
-    "description": "Guava leaves are a traditional tea used across Africa and Latin America.\n• Traditionally used for digestive comfort\n• Contains antioxidant compounds\n• Traditionally used to support blood sugar\n• Rich in plant compounds\n• Gentle everyday tea",
+    "description": "Guava leaves are a traditional tea used across Africa and Latin America.\n• May support healthy blood sugar levels\n• Traditionally used to support digestive health and reduce diarrhea\n• May support oral health\n• Contains antioxidants that may support immune health",
     "price": "$17.00"
   },
   {
@@ -125,7 +125,7 @@
     "image": "/images/Stone Breaker (Chanka Piedra).webp",
     "title": "Stone Breaker (Chanka Piedra)",
     "scientific": "Phyllanthus niruri",
-    "description": "Known as chanca piedra — stone breaker — in South American tradition.\n• Traditionally used for kidney stone support\n• Supports urinary tract wellness\n• Traditionally used for liver wellness\n• Contains antioxidant compounds\n• Gentle traditional diuretic",
+    "description": "Known as chanca piedra — stone breaker — in South American tradition.\n• Traditionally used to support kidney and urinary tract health\n• Studied for its potential to help manage kidney stones\n• May support liver function\n• Traditionally used to support digestion",
     "price": "$20.00"
   },
   {
@@ -133,7 +133,7 @@
     "image": "/images/Cayenne Papper.webp",
     "title": "Cayenne Pepper",
     "scientific": "Capsicum annuum",
-    "description": "Fiery cayenne, prized for circulation and digestive warmth.\n• Traditionally used to support circulation\n• Contains capsaicin\n• Supports digestion\n• Traditionally used for metabolism\n• Warms the whole body",
+    "description": "Fiery cayenne, prized for circulation and digestive warmth.\n• May support metabolism and appetite control\n• Contains capsaicin, which may support pain relief when applied topically\n• May support circulatory health\n• Traditionally used to support digestion",
     "price": "$12.00"
   },
   {
@@ -148,7 +148,7 @@
     "image": "/images/Chastberry (Vitex).webp",
     "title": "Chasteberry (Vitex)",
     "scientific": "Vitex agnus-castus",
-    "description": "Vitex berry, a classic European herb for women's wellness.\n• Traditionally used for hormonal balance\n• Studied for PMS symptom support\n• Traditionally used for cycle regularity\n• Supports women's wellness\n• Gentle long-term traditional use",
+    "description": "Vitex berry, a classic European herb for women's wellness.\n• May support premenstrual syndrome symptoms such as breast tenderness\n• Traditionally used to support menstrual regularity\n• Studied for menopause-related symptoms\n• May support hormonal balance",
     "price": "$9.00"
   },
   {
@@ -156,7 +156,7 @@
     "image": "/images/Marshmallow.webp",
     "title": "Marshmallow",
     "scientific": "Althaea officinalis",
-    "description": "Marshmallow root is rich in soothing mucilage, a gift for throat and gut.\n• Soothes irritated throat\n• Supports digestive comfort\n• Traditionally used for cough\n• Gentle and demulcent\n• Soothes mucous membranes",
+    "description": "Marshmallow root is rich in soothing mucilage, a gift for throat and gut.\n• Traditionally used to soothe sore throats and dry coughs\n• May support digestive comfort\n• Contains mucilage that may soothe irritated tissues\n• Traditionally used to support urinary tract comfort",
     "price": "$10.00"
   },
   {
@@ -164,7 +164,7 @@
     "image": "/images/Artemisia Abyssinica.webp",
     "title": "Artemisia Abyssinica",
     "scientific": "Artemisia afra",
-    "description": "A fragrant Ethiopian wormwood, central to traditional medicine for generations.\n• Traditionally used for colds and cough\n• Traditionally used for fever\n• Supports digestion\n• Contains aromatic plant compounds\n• Used in Ethiopian traditional preparations",
+    "description": "A fragrant Ethiopian wormwood, central to traditional medicine for generations.\n• Traditionally used to support fever management\n• Traditionally used for intestinal worm support\n• May have antimicrobial properties\n• Traditionally used to support digestive health",
     "price": "$16.00"
   },
   {
@@ -178,7 +178,7 @@
     "id": 23,
     "image": "/images/Lomishet.webp",
     "title": "Lomishet",
-    "description": "A traditional Ethiopian herb long used in household wellness preparations.\n• Traditional Ethiopian herbal preparation\n• Traditionally used for digestive comfort\n• Contains plant antioxidants\n• Traditionally used for general wellness\n• Prepared as a soothing tea",
+    "description": "A traditional Ethiopian herb long used in household wellness preparations.\n• Traditionally used to support liver health\n• Traditionally used for stomach pain and headache\n• Traditionally used to support healthy blood pressure\n• May have antibacterial and antioxidant properties",
     "price": "$11.00"
   },
   {
@@ -201,7 +201,7 @@
     "image": "/images/Slippery Elm.webp",
     "title": "Slippery Elm",
     "scientific": "Ulmus rubra",
-    "description": "Slippery elm bark coats and soothes the throat and digestive tract.\n• Soothes irritated throat\n• Supports digestive comfort\n• Rich in soothing mucilage\n• Traditionally used for cough\n• Gentle on the stomach",
+    "description": "Slippery elm bark coats and soothes the throat and digestive tract.\n• Traditionally used to soothe sore throats\n• May support digestive comfort and irritable bowel symptoms\n• Contains mucilage that may soothe irritated tissues\n• Traditionally used to support urinary tract comfort",
     "price": "$19.00"
   },
   {
@@ -216,7 +216,7 @@
     "image": "/images/Yarrow Root.webp",
     "title": "Yarrow Root",
     "scientific": "Achillea millefolium",
-    "description": "Yarrow is a legendary healing herb used for centuries in folk medicine.\n• Traditionally used for fevers\n• Traditionally used for colds\n• Supports digestion\n• Contains antioxidant compounds\n• Traditionally used for wound care",
+    "description": "Yarrow is a legendary healing herb used for centuries in folk medicine.\n• Traditionally used to support fever reduction\n• May support digestive comfort\n• Traditionally used to support menstrual regularity\n• May have anti-inflammatory properties",
     "price": "$28.00"
   },
   {
@@ -224,7 +224,7 @@
     "image": "/images/Soursop Graviola Leaves.webp",
     "title": "Soursop Graviola",
     "scientific": "Annona muricata",
-    "description": "Soursop leaves make a gentle tropical tea used for deep relaxation.\n• Traditionally used for relaxation\n• Rich in antioxidants\n• Traditionally used for sleep support\n• Supports immune wellness\n• Gentle calming tea",
+    "description": "Soursop leaves make a gentle tropical tea used for deep relaxation.\n• Traditionally used to support relaxation and sleep\n• May support digestive comfort\n• Contains antioxidants and vitamin C\n• No evidence shows it prevents or treats cancer",
     "price": "$25.00"
   },
   {
@@ -233,7 +233,7 @@
     "title": "Chamomile Herbal Tea",
     "amharic": "ሻሞሚል",
     "scientific": "Matricaria chamomilla",
-    "description": "Chamomile is the world's most beloved calming herb.\n• Traditionally used for calm and sleep\n• Supports digestion\n• Traditionally used for stomach comfort\n• Contains antioxidant compounds\n• Gentle for everyday use",
+    "description": "Chamomile is the world's most beloved calming herb.\n• May support sleep quality\n• Traditionally used for stress and anxiety relief\n• May support digestive comfort\n• Traditionally used to soothe mild inflammation",
     "price": "$30.00"
   },
   {
@@ -241,14 +241,14 @@
     "image": "/images/Indian Sarsaparilla.webp",
     "title": "Indian Sarsaparilla",
     "scientific": "Hemidesmus indicus",
-    "description": "Indian sarsaparilla is a cooling, sweet-rooted herb from Ayurvedic tradition.\n• Traditionally used as a blood purifier\n• Cooling traditional herb\n• Supports skin wellness\n• Contains antioxidant compounds\n• Traditionally used for urinary wellness",
+    "description": "Indian sarsaparilla is a cooling, sweet-rooted herb from Ayurvedic tradition.\n• Traditionally used to support skin health\n• May support urinary and kidney comfort\n• Traditionally used as a blood purifier\n• May have antioxidant and anti-inflammatory properties",
     "price": "$27.00"
   },
   {
     "id": 32,
     "image": "/images/Baking Soda.webp",
     "title": "Baking Soda",
-    "description": "Pure sodium bicarbonate, a timeless household wellness essential.\n• Soothing bath soaks\n• Alkalising traditional use\n• Everyday household essential\n• Traditionally used for oral care\n• Pure and food grade",
+    "description": "Pure sodium bicarbonate, a timeless household wellness essential.\n• May relieve heartburn and indigestion\n• May support oral hygiene\n• May support exercise performance by buffering acid\n• High in sodium and can be dangerous in excess",
     "price": "$14.00"
   },
   {
@@ -265,7 +265,7 @@
     "image": "/images/Hawthorn Leaf and Flower.webp",
     "title": "Hawthorn Leaf and Flower",
     "scientific": "Crataegus species",
-    "description": "Hawthorn leaf and flower is the great heart tonic of European herbalism.\n• Traditionally used for heart wellness\n• Studied for cardiovascular support\n• Rich in antioxidants\n• Traditionally used for circulation\n• Gentle long-term tonic",
+    "description": "Hawthorn leaf and flower is the great heart tonic of European herbalism.\n• May support heart health and healthy blood pressure\n• Traditionally used to support circulation\n• May support mild heart failure symptoms\n• Contains antioxidants that may support blood vessel health",
     "price": "$18.00"
   },
   {
@@ -273,7 +273,7 @@
     "image": "/images/Maca Powder.webp",
     "title": "Maca Powder",
     "scientific": "Lepidium meyenii",
-    "description": "Maca is a high-altitude Peruvian root prized for energy and balance.\n• Traditionally used for energy and stamina\n• Traditionally used for vitality\n• Supports hormonal balance\n• Nutrient-dense traditional food\n• Traditionally used for mood",
+    "description": "Maca is a high-altitude Peruvian root prized for energy and balance.\n• Traditionally used to support energy and vitality\n• May support libido\n• Studied for menopause-related symptoms\n• May support physical performance",
     "price": "$13.00"
   },
   {
