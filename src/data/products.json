@@ -86,7 +86,8 @@
     "image": "/images/Shebe.webp",
     "title": "Shebe",
     "description": "Shebe is a traditional Ethiopian herb — but the local name covers more than one plant, so its exact identity varies by region.\n• Local plant name that requires proper botanical identification\n• Traditional use varies by region and preparation\n• No reliable wellness benefit can be confirmed without correct identification\n• Do not use without expert confirmation because of poisoning risk",
-    "price": "$13.00"
+    "price": "$13.00",
+    "amharic": "ሸብ"
   },
   {
     "id": 12,
@@ -117,7 +118,7 @@
     "id": 15,
     "image": "/images/Guava  Leaf.webp",
     "title": "Guava Leaf",
-    "amharic": "ጉዋቫ",
+    "amharic": "ጉዋቫ ቅጠል",
     "scientific": "Psidium guajava",
     "description": "Guava leaves are a traditional tea used across Africa and Latin America.\n• May support healthy blood sugar levels\n• Traditionally used to support digestive health and reduce diarrhea\n• May support oral health\n• Contains antioxidants that may support immune health",
     "price": "$17.00"
@@ -161,7 +162,8 @@
     "title": "Marshmallow",
     "scientific": "Althaea officinalis",
     "description": "Marshmallow root is rich in soothing mucilage, a gift for throat and gut.\n• Traditionally used to soothe sore throats and dry coughs\n• May support digestive comfort\n• Contains mucilage that may soothe irritated tissues\n• Traditionally used to support urinary tract comfort",
-    "price": "$10.00"
+    "price": "$10.00",
+    "amharic": "የማርሽማሎው ሥር"
   },
   {
     "id": 21,
@@ -184,7 +186,8 @@
     "image": "/images/Lomishet.webp",
     "title": "Lomishet",
     "description": "A traditional Ethiopian herb long used in household wellness preparations.\n• Traditionally used to support liver health\n• Traditionally used for stomach pain and headache\n• Traditionally used to support healthy blood pressure\n• May have antibacterial and antioxidant properties",
-    "price": "$11.00"
+    "price": "$11.00",
+    "amharic": "ሎሚሸት"
   },
   {
     "id": 24,
@@ -207,7 +210,8 @@
     "title": "Slippery Elm",
     "scientific": "Ulmus rubra",
     "description": "Slippery elm bark coats and soothes the throat and digestive tract.\n• Traditionally used to soothe sore throats\n• May support digestive comfort and irritable bowel symptoms\n• Contains mucilage that may soothe irritated tissues\n• Traditionally used to support urinary tract comfort",
-    "price": "$19.00"
+    "price": "$19.00",
+    "amharic": "ስሊፐሪ ኤልም"
   },
   {
     "id": 27,
@@ -230,7 +234,8 @@
     "title": "Soursop Graviola",
     "scientific": "Annona muricata",
     "description": "Soursop leaves make a gentle tropical tea used for deep relaxation.\n• Traditionally used to support relaxation and sleep\n• May support digestive comfort\n• Contains antioxidants and vitamin C\n• No evidence shows it prevents or treats cancer",
-    "price": "$25.00"
+    "price": "$25.00",
+    "amharic": "አምበሾክ"
   },
   {
     "id": 30,
@@ -282,7 +287,8 @@
     "title": "Maca Powder",
     "scientific": "Lepidium meyenii",
     "description": "Maca is a high-altitude Peruvian root prized for energy and balance.\n• Traditionally used to support energy and vitality\n• May support libido\n• Studied for menopause-related symptoms\n• May support physical performance",
-    "price": "$13.00"
+    "price": "$13.00",
+    "amharic": "የማካ ሥር ዱቄት"
   },
   {
     "id": 36,
@@ -394,7 +400,7 @@
   {
     "id": 48,
     "image": "/images/Kebericho.webp",
-    "title": "Kebericho",
+    "title": "Echinops Kebericho",
     "amharic": "ቀበርቾ",
     "scientific": "Echinops kebericho Mesfin",
     "description": "Kebericho — Ethiopian globe thistle — is one of the most prized roots of Ethiopian traditional medicine.\n• Used in Ethiopian traditional herbal preparations\n• Traditionally used for general wellness\n• Traditional fumigation and incense herb\n• Prized aromatic root\n• Sustainably harvested",
