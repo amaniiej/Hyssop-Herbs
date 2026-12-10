@@ -69,7 +69,8 @@
     "title": "Castor Oil Cold Pressed",
     "scientific": "Ricinus communis",
     "description": "Cold-pressed castor oil, a household staple for hair, skin and traditional wellness.\n• Traditionally used as a natural laxative\n• May support skin moisture and wound care\n• Traditionally used to support hair and scalp health\n• May help soothe dry, irritated skin",
-    "price": "$12.00"
+    "price": "$12.00",
+    "amharic": "ካስተር ኦይል"
   },
   {
     "id": 10,
@@ -77,7 +78,8 @@
     "title": "Avocado Leaf",
     "scientific": "Persea americana",
     "description": "Avocado leaves make a calming traditional tea, valued in Ethiopian households.\n• Traditionally used to support healthy blood pressure\n• May support blood sugar balance\n• Contains antioxidants that may support heart health\n• Traditionally used for digestive comfort",
-    "price": "$10.00"
+    "price": "$10.00",
+    "amharic": "የአቮካዶ ቅጠል"
   },
   {
     "id": 11,
@@ -134,7 +136,8 @@
     "title": "Cayenne Pepper",
     "scientific": "Capsicum annuum",
     "description": "Fiery cayenne, prized for circulation and digestive warmth.\n• May support metabolism and appetite control\n• Contains capsaicin, which may support pain relief when applied topically\n• May support circulatory health\n• Traditionally used to support digestion",
-    "price": "$12.00"
+    "price": "$12.00",
+    "amharic": "ሚጥሚጣ"
   },
   {
     "id": 18,
@@ -149,7 +152,8 @@
     "title": "Chasteberry (Vitex)",
     "scientific": "Vitex agnus-castus",
     "description": "Vitex berry, a classic European herb for women's wellness.\n• May support premenstrual syndrome symptoms such as breast tenderness\n• Traditionally used to support menstrual regularity\n• Studied for menopause-related symptoms\n• May support hormonal balance",
-    "price": "$9.00"
+    "price": "$9.00",
+    "amharic": "ቻስቴቤሪ"
   },
   {
     "id": 20,
@@ -165,7 +169,8 @@
     "title": "Artemisia Abyssinica",
     "scientific": "Artemisia afra",
     "description": "A fragrant Ethiopian wormwood, central to traditional medicine for generations.\n• Traditionally used to support fever management\n• Traditionally used for intestinal worm support\n• May have antimicrobial properties\n• Traditionally used to support digestive health",
-    "price": "$16.00"
+    "price": "$16.00",
+    "amharic": "ጭቁኝ"
   },
   {
     "id": 22,
@@ -242,14 +247,16 @@
     "title": "Indian Sarsaparilla",
     "scientific": "Hemidesmus indicus",
     "description": "Indian sarsaparilla is a cooling, sweet-rooted herb from Ayurvedic tradition.\n• Traditionally used to support skin health\n• May support urinary and kidney comfort\n• Traditionally used as a blood purifier\n• May have antioxidant and anti-inflammatory properties",
-    "price": "$27.00"
+    "price": "$27.00",
+    "amharic": "የህንድ ሳርሳፓሪላ"
   },
   {
     "id": 32,
     "image": "/images/Baking Soda.webp",
     "title": "Baking Soda",
     "description": "Pure sodium bicarbonate, a timeless household wellness essential.\n• May relieve heartburn and indigestion\n• May support oral hygiene\n• May support exercise performance by buffering acid\n• High in sodium and can be dangerous in excess",
-    "price": "$14.00"
+    "price": "$14.00",
+    "amharic": "ቤኪንግ ሶዳ"
   },
   {
     "id": 33,
@@ -266,7 +273,8 @@
     "title": "Hawthorn Leaf and Flower",
     "scientific": "Crataegus species",
     "description": "Hawthorn leaf and flower is the great heart tonic of European herbalism.\n• May support heart health and healthy blood pressure\n• Traditionally used to support circulation\n• May support mild heart failure symptoms\n• Contains antioxidants that may support blood vessel health",
-    "price": "$18.00"
+    "price": "$18.00",
+    "amharic": "የሃውቶርን ቅጠል እና አበባ"
   },
   {
     "id": 35,
@@ -281,7 +289,8 @@
     "image": "/images/Essiac Blend.webp",
     "title": "Essiac Blend",
     "description": "The classic Essiac combination — burdock, sheep sorrel, slippery elm and rhubarb.\n• Traditional cleansing blend\n• Supports the body's natural detox\n• Rich in antioxidants\n• Traditionally used for immune wellness\n• Time-honoured traditional formula",
-    "price": "$19.00"
+    "price": "$19.00",
+    "amharic": "ኤሲያክ ብሌንድ"
   },
   {
     "id": 37,
